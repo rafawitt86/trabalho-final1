@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slicer 3D - Crosslink</title>
+   <link href="./src/output.css" rel="stylesheet">
+   <link rel="stylesheet" href="./src/output.css" />
+</head>
+<body class="h-screen w-screen bg-[#0d0d0f] p-1 text-neutral-100 antialiased select-none">
+
+  <!-- Moldura principal dark arredondada igual ao layout -->
+  <div class="relative h-full w-full overflow-hidden rounded-[22px] border border-white/15 bg-[#121214] shadow-2xl">
+
+    <!-- Área FULLSCREEN do Slicer 3D -->
+    <div id="dropzone" class="relative h-full w-full cursor-grab active:cursor-grabbing">
+      <canvas id="canvas" class="block h-full w-full"></canvas>
+
+      <!-- Estado vazio centralizado na área esquerda -->
+      <div id="empty-hint" class="pointer-events-none absolute inset-y-0 left-0 right-[420px] flex items-center justify-center p-6">
+        <div class="rounded-2xl border border-dashed border-white/15 bg-black/45 px-7 py-5 text-center backdrop-blur-sm">
+          <p class="text-sm font-semibold text-neutral-200">Arraste um arquivo .STL para o slicer</p>
+          <p class="mt-1 text-xs text-neutral-400">ou clique em <span class="text-neutral-200 underline">Abrir .STL</span> no canto superior esquerdo</p>
+        </div>
+      </div>
+
+      <!-- Controles flutuantes no canto superior esquerdo -->
+      <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+        <label for="stl-file" class="cursor-pointer rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-neutral-900 shadow hover:bg-neutral-200 transition">
+          Abrir .STL
+        </label>
+        <input id="stl-file" type="file" accept=".stl" hidden />
+
+        <button id="btn-cam" type="button" class="rounded-xl border border-white/15 bg-black/55 px-3 py-2 text-xs font-medium text-neutral-200 backdrop-blur hover:bg-black/75 transition">
+          Centralizar
+        </button>
+
+        <span id="stl-name" class="rounded-xl border border-white/10 bg-black/50 px-3 py-2 text-xs text-neutral-300 backdrop-blur">
+          Nenhum arquivo
+        </span>
+      </div>
+
+      <!-- Info do STL e controles da câmera no canto inferior esquerdo -->
+      <div class="pointer-events-none absolute bottom-4 left-4 flex flex-col gap-1.5">
+        <div id="stl-overlay" class="hidden rounded-xl border border-white/10 bg-black/65 px-3.5 py-2 text-xs text-neutral-200 backdrop-blur"></div>
+        <div class="rounded-lg bg-black/45 px-2.5 py-1 text-[11px] text-neutral-400 backdrop-blur">
+          Botão esquerdo: orbitar • Direito / Shift: mover • Scroll: zoom
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel flutuante direito "configs" (cartão claro arredondado) -->
+    <aside class="absolute bottom-3.5 right-3.5 top-3.5 flex w-[390px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[20px] bg-[#dcdcdc] text-neutral-900 shadow-2xl">
+
+      <!-- Cabeçalho do painel configs -->
+  
+      
+       <button id="btn-reload" type="button" class="">
+        </button>
+      
+      <!-- Abas de navegação internas -->
+      <div class="grid grid-cols-3 gap-1 border-b border-black/10 bg-black/[0.04] p-1.5">
+        <button type="button" class="tab active rounded-lg px-2 py-1.5 text-xs font-semibold transition cursor-pointer" data-tab="tab-setup">Predefinição</button>
+        <button type="button" class="tab rounded-lg px-2 py-1.5 text-xs font-semibold transition cursor-pointer" data-tab="tab-cross">Dados</button>
+        <button type="button" class="tab rounded-lg px-2 py-1.5 text-xs font-semibold transition cursor-pointer" data-tab="tab-result">Resultado</button>
+      </div>
+
+      <!-- Corpo rolável -->
+      <div class="configs-scroll flex-1 overflow-y-auto px-4 py-3 space-y-3">
+
+        <!-- ABA 1: Impressora, Material, Predefinição & Validação -->
+        <div id="tab-setup" class="panel space-y-3">
+          <div class="space-y-2 rounded-xl bg-white/65 p-3 border border-black/5">
+            <label class="block">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-600">Impressora </span>
+              <select id="sel-printer" class="mt-1 w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 outline-none focus:border-neutral-900"></select>
+            </label>
+            <p id="printer-info" class="text-[11px] leading-snug text-neutral-600">—</p>
+
+            <label class="block">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-600">Material</span>
+              <select id="sel-material" class="mt-1 w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 outline-none focus:border-neutral-900"></select>
+            </label>
+            <p id="material-info" class="text-[11px] leading-snug text-neutral-600">—</p>
+
+            <label class="block">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-600">Predefinição</span>
+              <div class="mt-1 flex gap-1.5">
+                <select id="sel-preset" class="w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 outline-none focus:border-neutral-900"></select>
+                <button id="btn-reset-preset" type="button" class="shrink-0 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100">
+                  Reset
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <!-- Parâmetros editáveis da predefinição -->
+          <div class="rounded-xl bg-white/65 p-3 border border-black/5">
+            <h2 class="mb-2 text-[11px] font-bold uppercase tracking-wide text-neutral-600">Parâmetros Editáveis</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block"><span class="text-[11px] text-neutral-600">layer_height</span><input type="number" step="0.01" id="f-layer_height" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">first_layer_height</span><input type="number" step="0.01" id="f-first_layer_height" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">wall_count</span><input type="number" step="1" id="f-wall_count" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">bottom_layers</span><input type="number" step="1" id="f-bottom_layers" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">top_layers</span><input type="number" step="1" id="f-top_layers" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">infill_density (%)</span><input type="number" step="1" id="f-infill_density" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block">
+                <span class="text-[11px] text-neutral-600">infill_pattern</span>
+                <select id="f-infill_pattern" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900">
+                  <option value="gyroid">gyroid</option>
+                  <option value="grid">grid</option>
+                  <option value="rectilinear">rectilinear</option>
+                  <option value="honeycomb">honeycomb</option>
+                  <option value="triangles">triangles</option>
+                  <option value="cubic">cubic</option>
+                  <option value="concentric">concentric</option>
+                </select>
+              </label>
+              <label class="block"><span class="text-[11px] text-neutral-600">print_speed</span><input type="number" step="1" id="f-print_speed" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">wall_speed</span><input type="number" step="1" id="f-wall_speed" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">infill_speed</span><input type="number" step="1" id="f-infill_speed" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">first_layer_speed</span><input type="number" step="1" id="f-first_layer_speed" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">support_angle</span><input type="number" step="1" id="f-support_angle" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+              <label class="block">
+                <span class="text-[11px] text-neutral-600">support_type</span>
+                <select id="f-support_type" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900">
+                  <option value="grid">grid</option>
+                  <option value="snug">snug</option>
+                  <option value="organic">organic</option>
+                </select>
+              </label>
+              <label class="flex items-center gap-2 pt-4">
+                <input type="checkbox" id="f-support_enabled" class="h-4 w-4 accent-neutral-900" />
+                <span class="text-xs text-neutral-800">Suporte</span>
+              </label>
+              <label class="block">
+                <span class="text-[11px] text-neutral-600">adhesion_type</span>
+                <select id="f-adhesion_type" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900">
+                  <option value="none">none</option>
+                  <option value="skirt">skirt</option>
+                  <option value="brim">brim</option>
+                  <option value="raft">raft</option>
+                </select>
+              </label>
+              <label class="block"><span class="text-[11px] text-neutral-600">brim_width</span><input type="number" step="0.5" id="f-brim_width" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs outline-none focus:border-neutral-900" /></label>
+            </div>
+          </div>
+
+          <button id="btn-open-preset-modal" type="button" class="w-full rounded-xl border border-black/15 bg-white/80 py-2 text-xs font-semibold text-neutral-900 hover:bg-white transition">
+            + Criar Predefinição
+          </button>
+        </div>
+
+        <!-- ABA 2: Variáveis da planilha Crosslink -->
+        <div id="tab-cross" class="panel hidden space-y-3">
+          <div class="rounded-xl bg-white/65 p-3 border border-black/5">
+            <h2 class="mb-2 text-[11px] font-bold uppercase tracking-wide text-neutral-600">Taxas &amp; Máquina</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block"><span class="text-[11px] text-neutral-600">Energia (R$/kWh)</span><input type="number" step="0.01" id="c-energy_cost_kwh" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Mão de obra (R$/h)</span><input type="number" step="0.5" id="c-labor_cost_h" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Falhas (%)</span><input type="number" step="0.5" id="c-failure_rate_pct" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Markup (%)</span><input type="number" step="0.5" id="c-markup_pct" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Preço impressora</span><input type="number" step="10" id="c-printer_price" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Depreciação (h)</span><input type="number" step="50" id="c-depreciation_time_h" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Manutenção vida</span><input type="number" step="10" id="c-service_costs_per_life" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Consumo (kWh/h)</span><input type="number" step="0.01" id="c-energy_consumption_kwh_h" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/65 p-3 border border-black/5">
+            <h2 class="mb-2 text-[11px] font-bold uppercase tracking-wide text-neutral-600">Tempos &amp; Extras</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="block"><span class="text-[11px] text-neutral-600">Prep. modelo (min)</span><input type="number" step="1" id="c-model_prep_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Fatiamento (min)</span><input type="number" step="1" id="c-slicing_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Troca mat. (min)</span><input type="number" step="1" id="c-material_change_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Envio/início (min)</span><input type="number" step="1" id="c-transfer_start_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Remoção (min)</span><input type="number" step="1" id="c-job_removal_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Suporte (min)</span><input type="number" step="1" id="c-support_removal_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Extra (min)</span><input type="number" step="1" id="c-additional_work_min" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Consumíveis (R$)</span><input type="number" step="0.5" id="c-consumables" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Design (R$)</span><input type="number" step="1" id="c-design_external" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+              <label class="block"><span class="text-[11px] text-neutral-600">Frete (R$)</span><input type="number" step="0.5" id="c-shipping" class="mt-0.5 w-full rounded-lg border border-black/15 bg-white px-2 py-1 text-xs" /></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 3: Retorno da Fatiadora & Orçamento Crosslink -->
+        <div id="tab-result" class="panel hidden space-y-3">
+          <div id="result-empty" class="rounded-xl bg-white/65 p-4 text-center text-xs text-neutral-600 border border-black/5">
+            Envie um arquivo .STL para fatiar e visualizar os dados e o orçamento Crosslink aqui.
+          </div>
+
+          <div id="slicer-stopped" class="hidden rounded-xl border border-amber-600/30 bg-amber-100 p-3 text-xs text-amber-950">
+            <p id="stopped-msg" class="font-medium"></p>
+            <div id="stopped-cmd" class="mt-2 break-all rounded-lg bg-white/80 p-2 font-mono text-[10px]"></div>
+          </div>
+
+          <div id="slicer-done" class="hidden space-y-3">
+            <div class="rounded-xl bg-white/75 p-3 border border-black/5 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between border-b border-black/10 pb-1.5">
+                <span class="font-bold uppercase text-[11px] text-neutral-600">Fatiamento</span>
+                <span id="r-id" class="rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-semibold text-white">ID #—</span>
+              </div>
+              <div class="flex justify-between"><span class="text-neutral-600">Tempo</span><strong id="r-time">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">1ª camada</span><strong id="r-first">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Filamento (g)</span><strong id="r-grams">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Comprimento</span><strong id="r-len">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Volume</span><strong id="r-cm3">—</strong></div>
+            </div>
+
+            <div class="rounded-xl bg-white/75 p-3 border border-black/5 space-y-1.5 text-xs">
+              <div class="border-b border-black/10 pb-1.5 font-bold uppercase text-[11px] text-neutral-600">Crosslink</div>
+              <div class="flex justify-between"><span class="text-neutral-600">Filamento</span><strong id="q-fil">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Eletricidade</span><strong id="q-ele">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Depreciação</span><strong id="q-dep">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Preparação + Pós</span><strong id="q-labor">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Consumíveis + Design</span><strong id="q-extra">—</strong></div>
+              <div class="flex justify-between border-t border-black/10 pt-1.5"><span class="text-neutral-600">Subtotal c/ falhas</span><strong id="q-fail">—</strong></div>
+              <div class="flex justify-between"><span class="text-neutral-600">Sugerido (c/ markup)</span><strong id="q-sug">—</strong></div>
+              <div class="flex justify-between border-t border-black/10 pt-2 text-sm font-bold text-emerald-700">
+                <span>Total (valor_rec)</span><span id="q-total">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé fixo do painel configs -->
+      <div class="border-t border-black/10 bg-white/40 p-3">
+        <button id="btn-slice" type="button" class="w-full rounded-xl bg-neutral-900 py-2.5 text-xs font-bold text-white shadow hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40 transition">
+          Calcular
+        </button>
+      </div>
+    </aside>
+
+    <!-- Pop-up simples no centro da tela apenas para erros -->
+    <div id="error-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div class="w-full max-w-sm rounded-2xl bg-[#dcdcdc] p-5 text-neutral-900 shadow-2xl border border-black/10">
+        <h3 id="modal-title" class="text-sm font-bold text-red-700">Erro</h3>
+        <ul id="modal-list" class="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800"></ul>
+        <button id="modal-close" type="button" class="mt-4 w-full rounded-xl bg-neutral-900 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition">
+          Fechar
+        </button>
+      </div>
+    </div>
+
+    <!-- Pop-up para criar nova predefinição -->
+    <div id="preset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div class="w-full max-w-sm rounded-2xl bg-[#dcdcdc] p-5 text-neutral-900 shadow-2xl border border-black/10">
+        <h3 class="text-sm font-bold text-neutral-900">Nova Predefinição</h3>
+        <label class="mt-3 block">
+          <span class="text-[11px] font-semibold text-neutral-600">Nome da predefinição</span>
+          <input id="new-preset-name" type="text" placeholder="Ex: AD5X 0.16mm Fino" class="mt-1 w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-xs text-neutral-900 outline-none focus:border-neutral-900" />
+        </label>
+        <div class="mt-4 flex gap-2">
+          <button id="preset-cancel" type="button" class="flex-1 rounded-xl border border-black/15 bg-white/70 py-2 text-xs font-semibold text-neutral-800 hover:bg-white transition">
+            Cancelar
+          </button>
+          <button id="preset-save" type="button" class="flex-1 rounded-xl bg-neutral-900 py-2 text-xs font-semibold text-white hover:bg-neutral-800 transition">
+            Salvar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Visualizador 3D STL WebGL ---
+    class StlViewer {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.gl = canvas.getContext("webgl", { antialias: true });
+        this.bed = { x: 220, y: 220, z: 220 };
+        this.model = null;
+        this.outOfBounds = false;
+        this.yaw = -0.65;
+        this.pitch = 0.55;
+        this.dist = 360;
+        this.target = [65, 0, 30]; // leve deslocamento para compensar o card à direita
+        this._initGL();
+        this._initMouse();
+        this._buildBed();
+        const loop = () => { this._draw(); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+
+      _initGL() {
+        const gl = this.gl;
+        if (!gl) return;
+        const prog = (vs, fs) => {
+          const c = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+          const p = gl.createProgram();
+          gl.attachShader(p, c(gl.VERTEX_SHADER, vs));
+          gl.attachShader(p, c(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(p);
+          return p;
+        };
+        this.meshP = prog(
+          "attribute vec3 aPos,aNorm; uniform mat4 uMVP; varying vec3 vN; void main(){ gl_Position=uMVP*vec4(aPos,1.0); vN=aNorm; }",
+          "precision mediump float; varying vec3 vN; uniform vec3 uCol; void main(){ vec3 n=normalize(vN); float l=0.32+max(dot(n,normalize(vec3(.5,.4,.85))),0.0)*.68; gl_FragColor=vec4(uCol*l,1.0); }"
+        );
+        this.lineP = prog(
+          "attribute vec3 aPos; uniform mat4 uMVP; void main(){ gl_Position=uMVP*vec4(aPos,1.0); }",
+          "precision mediump float; uniform vec4 uCol; void main(){ gl_FragColor=uCol; }"
+        );
+        this.posBuf = gl.createBuffer();
+        this.normBuf = gl.createBuffer();
+        this.gridBuf = gl.createBuffer();
+        this.boxBuf = gl.createBuffer();
+        gl.enable(gl.DEPTH_TEST);
+        gl.clearColor(0.07, 0.07, 0.08, 1);
+      }
+
+      _initMouse() {
+        let down = false, pan = false, lx = 0, ly = 0;
+        this.canvas.oncontextmenu = (e) => e.preventDefault();
+        this.canvas.onmousedown = (e) => { down = true; pan = e.button === 2 || e.shiftKey; lx = e.clientX; ly = e.clientY; };
+        window.addEventListener("mouseup", () => down = false);
+        window.addEventListener("mousemove", (e) => {
+          if (!down) return;
+          const dx = e.clientX - lx, dy = e.clientY - ly;
+          lx = e.clientX; ly = e.clientY;
+          if (!pan) {
+            this.yaw -= dx * 0.008;
+            this.pitch = Math.max(0.05, Math.min(1.52, this.pitch + dy * 0.008));
+          } else {
+            const s = this.dist * 0.0014;
+            this.target[0] -= dx * s * Math.cos(this.yaw);
+            this.target[1] += dx * s * Math.sin(this.yaw);
+            this.target[2] += dy * s;
+          }
+        });
+        this.canvas.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          this.dist = Math.max(40, Math.min(1600, this.dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+        }, { passive: false });
+      }
+
+      setBed(x, y, z) {
+        this.bed = { x: Number(x) || 220, y: Number(y) || 220, z: Number(z) || 220 };
+        this._buildBed();
+        this._checkBounds();
+      }
+
+      resetCam() {
+        this.yaw = -0.65; this.pitch = 0.55;
+        this.dist = Math.max(this.bed.x, this.bed.y, this.bed.z) * 1.75;
+        this.target = [65, 0, this.model ? Math.min(this.model.size.z * 0.45, this.bed.z * 0.5) : 30];
+      }
+
+      loadBuffer(buf) {
+        const dv = new DataView(buf);
+        const triCount = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
+        let parsed;
+        if (buf.byteLength >= 84 && 84 + triCount * 50 === buf.byteLength && triCount > 0) {
+          parsed = this._bin(dv, triCount);
+        } else {
+          const txt = new TextDecoder().decode(buf);
+          parsed = txt.includes("facet normal") ? this._ascii(txt) : this._bin(dv, Math.min(triCount, Math.floor((buf.byteLength - 84) / 50)));
+        }
+        const gl = this.gl;
+        if (gl) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, parsed.pos, gl.STATIC_DRAW);
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.normBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, parsed.norm, gl.STATIC_DRAW);
+        }
+        this.model = parsed;
+        this._checkBounds();
+        this.resetCam();
+      }
+
+      _bin(dv, n) {
+        const pos = new Float32Array(n * 9), norm = new Float32Array(n * 9);
+        let mnx = Infinity, mny = Infinity, mnz = Infinity, mxx = -Infinity, mxy = -Infinity, mxz = -Infinity, off = 84;
+        for (let i = 0; i < n; i++) {
+          const x1 = dv.getFloat32(off + 12, true), y1 = dv.getFloat32(off + 16, true), z1 = dv.getFloat32(off + 20, true);
+          const x2 = dv.getFloat32(off + 24, true), y2 = dv.getFloat32(off + 28, true), z2 = dv.getFloat32(off + 32, true);
+          const x3 = dv.getFloat32(off + 36, true), y3 = dv.getFloat32(off + 40, true), z3 = dv.getFloat32(off + 44, true);
+          off += 50;
+          const k = i * 9;
+          pos.set([x1, y1, z1, x2, y2, z2, x3, y3, z3], k);
+          mnx = Math.min(mnx, x1, x2, x3); mxx = Math.max(mxx, x1, x2, x3);
+          mny = Math.min(mny, y1, y2, y3); mxy = Math.max(mxy, y1, y2, y3);
+          mnz = Math.min(mnz, z1, z2, z3); mxz = Math.max(mxz, z1, z2, z3);
+          let nx = (y2 - y1) * (z3 - z1) - (z2 - z1) * (y3 - y1);
+          let ny = (z2 - z1) * (x3 - x1) - (x2 - x1) * (z3 - z1);
+          let nz = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);
+          const l = Math.hypot(nx, ny, nz) || 1;
+          norm.set([nx / l, ny / l, nz / l, nx / l, ny / l, nz / l, nx / l, ny / l, nz / l], k);
+        }
+        return this._center(pos, norm, n * 3, mnx, mxx, mny, mxy, mnz, mxz);
+      }
+
+      _ascii(txt) {
+        const v = [];
+        for (const l of txt.split(/\r?\n/)) {
+          const s = l.trim();
+          if (s.startsWith("vertex ")) {
+            const p = s.split(/\s+/);
+            if (p.length >= 4) v.push(+p[1], +p[2], +p[3]);
+          }
+        }
+        const n = Math.floor(v.length / 9);
+        const pos = new Float32Array(n * 9), norm = new Float32Array(n * 9);
+        let mnx = Infinity, mny = Infinity, mnz = Infinity, mxx = -Infinity, mxy = -Infinity, mxz = -Infinity;
+        for (let i = 0; i < n; i++) {
+          const k = i * 9;
+          const [x1, y1, z1, x2, y2, z2, x3, y3, z3] = v.slice(k, k + 9);
+          pos.set([x1, y1, z1, x2, y2, z2, x3, y3, z3], k);
+          mnx = Math.min(mnx, x1, x2, x3); mxx = Math.max(mxx, x1, x2, x3);
+          mny = Math.min(mny, y1, y2, y3); mxy = Math.max(mxy, y1, y2, y3);
+          mnz = Math.min(mnz, z1, z2, z3); mxz = Math.max(mxz, z1, z2, z3);
+          let nx = (y2 - y1) * (z3 - z1) - (z2 - z1) * (y3 - y1);
+          let ny = (z2 - z1) * (x3 - x1) - (x2 - x1) * (z3 - z1);
+          let nz = (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1);
+          const l = Math.hypot(nx, ny, nz) || 1;
+          norm.set([nx / l, ny / l, nz / l, nx / l, ny / l, nz / l, nx / l, ny / l, nz / l], k);
+        }
+        return this._center(pos, norm, n * 3, mnx, mxx, mny, mxy, mnz, mxz);
+      }
+
+      _center(pos, norm, count, mnx, mxx, mny, mxy, mnz, mxz) {
+        const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2;
+        for (let i = 0; i < pos.length; i += 3) { pos[i] -= cx; pos[i + 1] -= cy; pos[i + 2] -= mnz; }
+        return { pos, norm, count, size: { x: +(mxx - mnx).toFixed(2), y: +(mxy - mny).toFixed(2), z: +(mxz - mnz).toFixed(2) } };
+      }
+
+      _checkBounds() {
+        if (!this.model) { this.outOfBounds = false; return; }
+        const s = this.model.size;
+        this.outOfBounds = s.x > this.bed.x || s.y > this.bed.y || s.z > this.bed.z;
+      }
+
+      _buildBed() {
+        const gl = this.gl;
+        if (!gl) return;
+        const hx = this.bed.x / 2, hy = this.bed.y / 2, hz = this.bed.z, g = [];
+        for (let x = -hx; x <= hx + 0.01; x += 20) g.push(x, -hy, 0, x, hy, 0);
+        for (let y = -hy; y <= hy + 0.01; y += 20) g.push(-hx, y, 0, hx, y, 0);
+        this.gridN = g.length / 3;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.gridBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g), gl.STATIC_DRAW);
+
+        const b = [
+          -hx,-hy,0, hx,-hy,0, hx,-hy,0, hx,hy,0, hx,hy,0, -hx,hy,0, -hx,hy,0, -hx,-hy,0,
+          -hx,-hy,hz, hx,-hy,hz, hx,-hy,hz, hx,hy,hz, hx,hy,hz, -hx,hy,hz, -hx,hy,hz, -hx,-hy,hz,
+          -hx,-hy,0, -hx,-hy,hz, hx,-hy,0, hx,-hy,hz, hx,hy,0, hx,hy,hz, -hx,hy,0, -hx,hy,hz
+        ];
+        this.boxN = b.length / 3;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.boxBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b), gl.STATIC_DRAW);
+      }
+
+      _draw() {
+        const gl = this.gl;
+        if (!gl) return;
+        const r = this.canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+        const w = Math.max(1, Math.floor(r.width * dpr)), h = Math.max(1, Math.floor(r.height * dpr));
+        if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        const eye = [
+          this.target[0] + this.dist * Math.cos(this.pitch) * Math.cos(this.yaw),
+          this.target[1] + this.dist * Math.cos(this.pitch) * Math.sin(this.yaw),
+          this.target[2] + this.dist * Math.sin(this.pitch),
+        ];
+        const mvp = this._mvp(w / h, eye, this.target);
+
+        gl.useProgram(this.lineP);
+        gl.uniformMatrix4fv(gl.getUniformLocation(this.lineP, "uMVP"), false, mvp);
+        const lp = gl.getAttribLocation(this.lineP, "aPos");
+        gl.enableVertexAttribArray(lp);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.gridBuf);
+        gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform4f(gl.getUniformLocation(this.lineP, "uCol"), 0.24, 0.24, 0.28, 1);
+        gl.drawArrays(gl.LINES, 0, this.gridN);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.boxBuf);
+        gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 0, 0);
+        gl.uniform4f(gl.getUniformLocation(this.lineP, "uCol"), this.outOfBounds ? 0.94 : 0.45, this.outOfBounds ? 0.27 : 0.45, this.outOfBounds ? 0.27 : 0.50, 0.8);
+        gl.drawArrays(gl.LINES, 0, this.boxN);
+
+        if (this.model) {
+          gl.useProgram(this.meshP);
+          gl.uniformMatrix4fv(gl.getUniformLocation(this.meshP, "uMVP"), false, mvp);
+          gl.uniform3f(gl.getUniformLocation(this.meshP, "uCol"), this.outOfBounds ? 0.94 : 0.86, this.outOfBounds ? 0.32 : 0.86, this.outOfBounds ? 0.32 : 0.88);
+          const ap = gl.getAttribLocation(this.meshP, "aPos"), an = gl.getAttribLocation(this.meshP, "aNorm");
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.posBuf);
+          gl.enableVertexAttribArray(ap);
+          gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.normBuf);
+          gl.enableVertexAttribArray(an);
+          gl.vertexAttribPointer(an, 3, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, this.model.count);
+        }
+      }
+
+      _mvp(aspect, eye, c) {
+        const f = 1 / Math.tan(Math.PI / 8), nf = 1 / (1 - 5000);
+        const p = [f / aspect,0,0,0, 0,f,0,0, 0,0,5001*nf,-1, 0,0,10000*nf,0];
+        let zx = eye[0]-c[0], zy = eye[1]-c[1], zz = eye[2]-c[2], l = Math.hypot(zx,zy,zz)||1;
+        zx/=l; zy/=l; zz/=l;
+        let xx = -zy, xy = zx, xz = 0; l = Math.hypot(xx,xy,xz)||1; xx/=l; xy/=l;
+        const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+        const v = [
+          xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0,
+          -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1
+        ];
+        const out = new Float32Array(16);
+        for (let col = 0; col < 4; col++)
+          for (let row = 0; row < 4; row++)
+            out[col*4+row] = p[row]*v[col*4] + p[4+row]*v[col*4+1] + p[8+row]*v[col*4+2] + p[12+row]*v[col*4+3];
+        return out;
+      }
+    }
+
+    // --- Lógica da aplicação ---
+    const $ = (id) => document.getElementById(id);
+    const viewer = new StlViewer($("canvas"));
+    const PRESET_FIELDS = [
+      "layer_height","first_layer_height","wall_count","bottom_layers","top_layers",
+      "infill_density","infill_pattern","support_enabled","support_type","support_angle",
+      "print_speed","wall_speed","infill_speed","first_layer_speed","brim_width","adhesion_type"
+    ];
+    const CROSS_FIELDS = [
+      "energy_cost_kwh","labor_cost_h","failure_rate_pct","markup_pct","printer_price",
+      "depreciation_time_h","service_costs_per_life","energy_consumption_kwh_h",
+      "model_prep_min","slicing_min","material_change_min","transfer_start_min",
+      "job_removal_min","support_removal_min","additional_work_min","consumables","design_external","shipping"
+    ];
+    const state = { printers: [], presets: [], materials: [], fileId: null, stlMetrics: null, valid: false, valErrors: [] };
+    const brl = (v) => "R$ " + Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function showError(msg, title = "Atenção") {
+      const items = Array.isArray(msg) ? msg : [msg];
+      $("modal-title").textContent = title;
+      $("modal-list").innerHTML = items.map((m) => `<li>${m}</li>`).join("");
+      $("error-modal").classList.remove("hidden");
+    }
+
+    $("modal-close").onclick = () => $("error-modal").classList.add("hidden");
+    $("error-modal").onclick = (e) => { if (e.target === $("error-modal")) $("error-modal").classList.add("hidden"); };
+
+    function activateTab(tabId) {
+      document.querySelectorAll(".tab").forEach((x) => {
+        const active = x.dataset.tab === tabId;
+        x.classList.toggle("bg-white", active);
+        x.classList.toggle("text-neutral-900", active);
+        x.classList.toggle("shadow-sm", active);
+        x.classList.toggle("text-neutral-600", !active);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.toggle("hidden", p.id !== tabId);
+      });
+    }
+
+    async function bootstrap() {
+      const r = await fetch("/api/bootstrap");
+      const d = await r.json();
+      state.printers = d.printers || [];
+      state.presets = d.presets || [];
+      state.materials = d.materials || [];
+
+      const errs = [];
+      if (!d.db.ok) {
+        errs.push("PostgreSQL desconectado: " + d.db.error);
+      } else if (!d.db.schema_ready) {
+        errs.push("Banco conectado, mas faltam as 5 tabelas (impressora, predefinicao, material, pos_fatiamento, dados_fatiamento).");
+      }
+      if (!d.slicer.found) {
+        errs.push("PrusaSlicer não encontrado. Verifique PRUSA_SLICER_PATH no .env.");
+      }
+      if (errs.length) showError(errs, "Erro de configuração");
+
+      CROSS_FIELDS.forEach((k) => { if ($("c-" + k)) $("c-" + k).value = d.crosslink_defaults[k] ?? 0; });
+
+      $("sel-printer").innerHTML = state.printers.map((p) => `<option value="${p.id}">${p.name}</option>`).join("") || `<option value="">—</option>`;
+      $("sel-material").innerHTML = state.materials.map((m) => `<option value="${m.id}">${m.nome_material} (R$ ${Number(m.valor_rolo).toFixed(2)}/kg)</option>`).join("") || `<option value="">—</option>`;
+      $("sel-preset").innerHTML = state.presets.map((p) => `<option value="${p.id}">${p.predefinicao}</option>`).join("") || `<option value="">—</option>`;
+
+      onPrinter(); onMaterial(); onPreset();
+    }
+
+    function readPreset() {
+      const o = {};
+      PRESET_FIELDS.forEach((k) => {
+        const el = $("f-" + k);
+        o[k] = el.type === "checkbox" ? el.checked : (el.type === "number" ? Number(el.value || 0) : el.value);
+      });
+      return o;
+    }
+
+    function readCross() {
+      const o = {};
+      CROSS_FIELDS.forEach((k) => { o[k] = Number($("c-" + k).value || 0); });
+      return o;
+    }
+
+    function onPrinter() {
+      const p = state.printers.find((x) => x.id === Number($("sel-printer").value));
+      if (!p) return;
+      viewer.setBed(p.bed_size_x, p.bed_size_y, p.max_print_height_z);
+      $("printer-info").textContent = `${p.bed_size_x}×${p.bed_size_y}×${p.max_print_height_z}mm • Bico ${p.nozzle_diameter}mm (${p.max_nozzle_temp}°C) • Mesa ${p.max_bed_temp}°C • Máx ${p.max_print_speed}mm/s`;
+      validate();
+    }
+
+    function onMaterial() {
+      const m = state.materials.find((x) => x.id === Number($("sel-material").value));
+      if (!m) return;
+      $("material-info").textContent = `Densidade ${m.densidade} g/cm³ • ${brl(m.valor_rolo)}/kg • Bico ${m.temp_rec_nozzle}°C / Mesa ${m.temp_rec_bed}°C`;
+      validate();
+    }
+
+    function onPreset() {
+      const pr = state.presets.find((x) => x.id === Number($("sel-preset").value));
+      if (!pr) return;
+      PRESET_FIELDS.forEach((k) => {
+        const el = $("f-" + k);
+        if (el.type === "checkbox") el.checked = Boolean(pr[k]);
+        else el.value = pr[k];
+      });
+      validate();
+    }
+
+    async function validate() {
+      const pid = $("sel-printer").value;
+      if (!pid || !state.presets.length) { state.valid = false; state.valErrors = ["Selecione uma impressora e predefinição do banco."]; return; }
+      const r = await fetch("/api/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ printer_id: pid, material_id: $("sel-material").value || null, preset: readPreset(), stl_metrics: state.stlMetrics }),
+      });
+      const d = await r.json();
+      state.valid = Boolean(d.valid);
+      state.valErrors = d.errors || [];
+    }
+
+    async function handleStl(file) {
+      if (!file || !file.name.toLowerCase().endsWith(".stl")) return showError("Selecione um arquivo .stl válido.");
+      viewer.loadBuffer(await file.arrayBuffer());
+      const fd = new FormData();
+      fd.append("file", file);
+      const r = await fetch("/api/upload-stl", { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok) return showError(d.error || "Erro ao processar STL.");
+      state.fileId = d.file_id;
+      state.stlMetrics = d.metrics;
+      $("stl-name").textContent = d.filename;
+      $("empty-hint").classList.add("hidden");
+      $("stl-overlay").classList.remove("hidden");
+      $("stl-overlay").textContent = `${d.metrics.size_x} × ${d.metrics.size_y} × ${d.metrics.size_z} mm • ${d.metrics.volume_cm3} cm³ • ${d.metrics.triangles} triângulos`;
+      await validate();
+      if (!state.valid && state.valErrors.length) showError(state.valErrors, "Modelo fora dos limites da impressora");
+    }
+
+    async function sendToSlicer() {
+      if (!state.fileId) return showError("Carregue um arquivo .STL antes de fatiar.");
+      await validate();
+      if (!state.valid) return showError(state.valErrors, "Limites da impressora excedidos");
+
+      const btn = $("btn-slice");
+      btn.disabled = true;
+      btn.textContent = "Fatiando...";
+      try {
+        const r = await fetch("/api/slice", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            file_id: state.fileId,
+            printer_id: Number($("sel-printer").value),
+            material_id: Number($("sel-material").value),
+            preset: readPreset(),
+            crosslink: readCross(),
+          }),
+        });
+        const d = await r.json();
+        if (!r.ok) return showError(d.validation?.errors || d.error || "Erro ao fatiar.");
+
+        $("result-empty").classList.add("hidden");
+        if (d.stopped_at_slicer) {
+          $("slicer-stopped").classList.remove("hidden");
+          $("slicer-done").classList.add("hidden");
+          $("stopped-msg").textContent = d.message;
+          $("stopped-cmd").textContent = d.command;
+        } else {
+          $("slicer-stopped").classList.add("hidden");
+          $("slicer-done").classList.remove("hidden");
+          const m = d.slicer_metrics, q = d.quote;
+          $("r-id").textContent = `pos_fatiamento #${d.posfat_id}`;
+          $("r-time").textContent = m.print_time_str;
+          $("r-first").textContent = m.first_layer_time_str || "—";
+          $("r-grams").textContent = m.filament_g + " g";
+          $("r-len").textContent = `${m.filament_m} m (${m.filament_mm} mm)`;
+          $("r-cm3").textContent = m.filament_cm3 + " cm³";
+          $("q-fil").textContent = brl(q.filament_cost);
+          $("q-ele").textContent = brl(q.electricity_cost);
+          $("q-dep").textContent = brl(q.depreciation_cost);
+          $("q-labor").textContent = brl(q.preparation_cost + q.post_processing_cost);
+          $("q-extra").textContent = brl(q.consumables_cost + q.design_cost);
+          $("q-fail").textContent = brl(q.including_failures);
+          $("q-sug").textContent = brl(q.suggested_price);
+          $("q-total").textContent = brl(q.total_with_shipping);
+        }
+        activateTab("tab-result");
+      } finally {
+        btn.textContent = "Fatiar & Calcular";
+        btn.disabled = false;
+      }
+    }
+
+    $("btn-reload").onclick = bootstrap;
+    $("sel-printer").onchange = onPrinter;
+    $("sel-material").onchange = onMaterial;
+    $("sel-preset").onchange = onPreset;
+    $("btn-reset-preset").onclick = onPreset;
+    $("btn-cam").onclick = () => viewer.resetCam();
+    $("btn-slice").onclick = sendToSlicer;
+    $("stl-file").onchange = (e) => handleStl(e.target.files?.[0]);
+
+    $("btn-open-preset-modal").onclick = () => {
+      $("new-preset-name").value = "";
+      $("preset-modal").classList.remove("hidden");
+      $("new-preset-name").focus();
+    };
+    $("preset-cancel").onclick = () => $("preset-modal").classList.add("hidden");
+    $("preset-modal").onclick = (e) => { if (e.target === $("preset-modal")) $("preset-modal").classList.add("hidden"); };
+    $("preset-save").onclick = async () => {
+      const nome = $("new-preset-name").value.trim();
+      if (!nome) return showError("Informe o nome da predefinição.");
+      const r = await fetch("/api/presets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ predefinicao: nome, ...readPreset() }),
+      });
+      const d = await r.json();
+      if (!r.ok) return showError(d.error || "Erro ao salvar predefinição.");
+      state.presets = d.presets || [];
+      $("sel-preset").innerHTML = state.presets.map((p) => `<option value="${p.id}">${p.predefinicao}</option>`).join("");
+      $("sel-preset").value = String(d.id);
+      $("preset-modal").classList.add("hidden");
+    };
+
+    const dz = $("dropzone");
+    dz.ondragover = (e) => e.preventDefault();
+    dz.ondrop = (e) => { e.preventDefault(); handleStl(e.dataTransfer.files?.[0]); };
+
+    PRESET_FIELDS.forEach((k) => {
+      $("f-" + k).oninput = validate;
+      $("f-" + k).onchange = validate;
+    });
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.onclick = () => activateTab(t.dataset.tab);
+    });
+
+    activateTab("tab-setup");
+    bootstrap();
+  </script>
+</body>
+</html>

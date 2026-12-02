@@ -1,0 +1,4042 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-950: oklch(27.9% 0.077 45.635);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-neutral-100: oklch(97% 0 none);
+    --color-neutral-200: oklch(92.2% 0 none);
+    --color-neutral-300: oklch(87% 0 none);
+    --color-neutral-400: oklch(70.8% 0 none);
+    --color-neutral-600: oklch(43.9% 0 none);
+    --color-neutral-700: oklch(37.1% 0 none);
+    --color-neutral-800: oklch(26.9% 0 none);
+    --color-neutral-900: oklch(20.5% 0 none);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --leading-snug: 1.375;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-xs: 4px;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .collapse {
+    visibility: collapse;
+  }
+  .invisible {
+    visibility: hidden;
+  }
+  .visible {
+    visibility: visible;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .inset-y-0 {
+    inset-block: 0px;
+  }
+  .top-3\.5 {
+    top: calc(var(--spacing) * 3.5);
+  }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+  .right-3\.5 {
+    right: calc(var(--spacing) * 3.5);
+  }
+  .right-\[420px\] {
+    right: 420px;
+  }
+  .bottom-3\.5 {
+    bottom: calc(var(--spacing) * 3.5);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-4 {
+    left: calc(var(--spacing) * 4);
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .m-16430 {
+    margin: calc(var(--spacing) * 16430);
+  }
+  .m-21368 {
+    margin: calc(var(--spacing) * 21368);
+  }
+  .m-23620 {
+    margin: calc(var(--spacing) * 23620);
+  }
+  .m-24660 {
+    margin: calc(var(--spacing) * 24660);
+  }
+  .m-29585 {
+    margin: calc(var(--spacing) * 29585);
+  }
+  .m-31218 {
+    margin: calc(var(--spacing) * 31218);
+  }
+  .m-31220 {
+    margin: calc(var(--spacing) * 31220);
+  }
+  .m-32865 {
+    margin: calc(var(--spacing) * 32865);
+  }
+  .m-32867 {
+    margin: calc(var(--spacing) * 32867);
+  }
+  .m-32868 {
+    margin: calc(var(--spacing) * 32868);
+  }
+  .m-32870 {
+    margin: calc(var(--spacing) * 32870);
+  }
+  .m-32875 {
+    margin: calc(var(--spacing) * 32875);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .block {
+    display: block;
+  }
+  .contents {
+    display: contents;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .table {
+    display: table;
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .h-screen {
+    height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-\[390px\] {
+    width: 390px;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .w-screen {
+    width: 100vw;
+  }
+  .max-w-\[calc\(100vw-2rem\)\] {
+    max-width: calc(100vw - 2rem);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink {
+    flex-shrink: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+  .cursor-grab {
+    cursor: grab;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-disc {
+    list-style-type: disc;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-\[20px\] {
+    border-radius: 20px;
+  }
+  .rounded-\[22px\] {
+    border-radius: 22px;
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
+  .border-amber-600\/30 {
+    border-color: color-mix(in srgb, oklch(66.6% 0.179 58.318) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-600) 30%, transparent);
+    }
+  }
+  .border-black\/5 {
+    border-color: color-mix(in srgb, #000 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 5%, transparent);
+    }
+  }
+  .border-black\/10 {
+    border-color: color-mix(in srgb, #000 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    }
+  }
+  .border-black\/15 {
+    border-color: color-mix(in srgb, #000 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 15%, transparent);
+    }
+  }
+  .border-white\/10 {
+    border-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .border-white\/15 {
+    border-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+  .bg-\[\#0d0d0f\] {
+    background-color: #0d0d0f;
+  }
+  .bg-\[\#121214\] {
+    background-color: #121214;
+  }
+  .bg-\[\#dcdcdc\] {
+    background-color: #dcdcdc;
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-black\/45 {
+    background-color: color-mix(in srgb, #000 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
+    }
+  }
+  .bg-black\/50 {
+    background-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+  .bg-black\/55 {
+    background-color: color-mix(in srgb, #000 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
+    }
+  }
+  .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+  .bg-black\/65 {
+    background-color: color-mix(in srgb, #000 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 65%, transparent);
+    }
+  }
+  .bg-black\/\[0\.04\] {
+    background-color: color-mix(in srgb, #000 4%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 4%, transparent);
+    }
+  }
+  .bg-neutral-900 {
+    background-color: var(--color-neutral-900);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/40 {
+    background-color: color-mix(in srgb, #fff 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+  .bg-white\/65 {
+    background-color: color-mix(in srgb, #fff 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 65%, transparent);
+    }
+  }
+  .bg-white\/70 {
+    background-color: color-mix(in srgb, #fff 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
+    }
+  }
+  .bg-white\/75 {
+    background-color: color-mix(in srgb, #fff 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
+    }
+  }
+  .bg-white\/80 {
+    background-color: color-mix(in srgb, #fff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-7 {
+    padding-inline: calc(var(--spacing) * 7);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .pt-1\.5 {
+    padding-top: calc(var(--spacing) * 1.5);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pb-1\.5 {
+    padding-bottom: calc(var(--spacing) * 1.5);
+  }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .break-all {
+    word-break: break-all;
+  }
+  .text-amber-950 {
+    color: var(--color-amber-950);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-neutral-100 {
+    color: var(--color-neutral-100);
+  }
+  .text-neutral-200 {
+    color: var(--color-neutral-200);
+  }
+  .text-neutral-300 {
+    color: var(--color-neutral-300);
+  }
+  .text-neutral-400 {
+    color: var(--color-neutral-400);
+  }
+  .text-neutral-600 {
+    color: var(--color-neutral-600);
+  }
+  .text-neutral-700 {
+    color: var(--color-neutral-700);
+  }
+  .text-neutral-800 {
+    color: var(--color-neutral-800);
+  }
+  .text-neutral-900 {
+    color: var(--color-neutral-900);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .italic {
+    font-style: italic;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .accent-neutral-900 {
+    accent-color: var(--color-neutral-900);
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .\[filament\:\*04PLUS\*\] {
+    filament: *04PLUS*;
+  }
+  .\[filament\:\*04PLUSMINI\*\] {
+    filament: *04PLUSMINI*;
+  }
+  .\[filament\:\*04PLUSNM\*\] {
+    filament: *04PLUSNM*;
+  }
+  .\[filament\:\*04PLUSPG\*\] {
+    filament: *04PLUSPG*;
+  }
+  .\[filament\:\*04PLUSPG4S\*\] {
+    filament: *04PLUSPG4S*;
+  }
+  .\[filament\:\*04PLUSPGC1\*\] {
+    filament: *04PLUSPGC1*;
+  }
+  .\[filament\:\*04PLUSXL\*\] {
+    filament: *04PLUSXL*;
+  }
+  .\[filament\:\*ABS\*\] {
+    filament: *ABS*;
+  }
+  .\[filament\:\*ABS05HF\*\] {
+    filament: *ABS05HF*;
+  }
+  .\[filament\:\*ABS05HF4S\*\] {
+    filament: *ABS05HF4S*;
+  }
+  .\[filament\:\*ABS05HFC1\*\] {
+    filament: *ABS05HFC1*;
+  }
+  .\[filament\:\*ABS05HFXL\*\] {
+    filament: *ABS05HFXL*;
+  }
+  .\[filament\:\*ABS06HF\*\] {
+    filament: *ABS06HF*;
+  }
+  .\[filament\:\*ABS06HF4S\*\] {
+    filament: *ABS06HF4S*;
+  }
+  .\[filament\:\*ABS06HFC1\*\] {
+    filament: *ABS06HFC1*;
+  }
+  .\[filament\:\*ABS06HFXL\*\] {
+    filament: *ABS06HFXL*;
+  }
+  .\[filament\:\*ABS06PG\*\] {
+    filament: *ABS06PG*;
+  }
+  .\[filament\:\*ABS06PG4S\*\] {
+    filament: *ABS06PG4S*;
+  }
+  .\[filament\:\*ABS06PGC1\*\] {
+    filament: *ABS06PGC1*;
+  }
+  .\[filament\:\*ABS06XL\*\] {
+    filament: *ABS06XL*;
+  }
+  .\[filament\:\*ABS08HF\*\] {
+    filament: *ABS08HF*;
+  }
+  .\[filament\:\*ABS08HF4S\*\] {
+    filament: *ABS08HF4S*;
+  }
+  .\[filament\:\*ABS08HFC1\*\] {
+    filament: *ABS08HFC1*;
+  }
+  .\[filament\:\*ABS08HFXL\*\] {
+    filament: *ABS08HFXL*;
+  }
+  .\[filament\:\*ABS08PG\*\] {
+    filament: *ABS08PG*;
+  }
+  .\[filament\:\*ABS08PG4S\*\] {
+    filament: *ABS08PG4S*;
+  }
+  .\[filament\:\*ABS08PGC1\*\] {
+    filament: *ABS08PGC1*;
+  }
+  .\[filament\:\*ABS08XL\*\] {
+    filament: *ABS08XL*;
+  }
+  .\[filament\:\*ABSC\*\] {
+    filament: *ABSC*;
+  }
+  .\[filament\:\*ABSHF\*\] {
+    filament: *ABSHF*;
+  }
+  .\[filament\:\*ABSHF4S\*\] {
+    filament: *ABSHF4S*;
+  }
+  .\[filament\:\*ABSHFC1\*\] {
+    filament: *ABSHFC1*;
+  }
+  .\[filament\:\*ABSHFXL\*\] {
+    filament: *ABSHFXL*;
+  }
+  .\[filament\:\*ABSLA\*\] {
+    filament: *ABSLA*;
+  }
+  .\[filament\:\*ABSMINI\*\] {
+    filament: *ABSMINI*;
+  }
+  .\[filament\:\*ABSPG\*\] {
+    filament: *ABSPG*;
+  }
+  .\[filament\:\*ABSPG4S\*\] {
+    filament: *ABSPG4S*;
+  }
+  .\[filament\:\*ABSPGC1\*\] {
+    filament: *ABSPGC1*;
+  }
+  .\[filament\:\*ABSXL\*\] {
+    filament: *ABSXL*;
+  }
+  .\[filament\:\*ABS_akossel\*\] {
+    filament: *ABS akossel*;
+  }
+  .\[filament\:\*ABS_flsunq\*\] {
+    filament: *ABS flsunq*;
+  }
+  .\[filament\:\*ABS_mega\*\] {
+    filament: *ABS mega*;
+  }
+  .\[filament\:\*ABS_mega0\*\] {
+    filament: *ABS mega0*;
+  }
+  .\[filament\:\*ASA\*\] {
+    filament: *ASA*;
+  }
+  .\[filament\:\*ASAHF\*\] {
+    filament: *ASAHF*;
+  }
+  .\[filament\:\*BASF\*\] {
+    filament: *BASF*;
+  }
+  .\[filament\:\*BVOH\*\] {
+    filament: *BVOH*;
+  }
+  .\[filament\:\*BasicABS\*\] {
+    filament: *BasicABS*;
+  }
+  .\[filament\:\*BasicPET\*\] {
+    filament: *BasicPET*;
+  }
+  .\[filament\:\*BasicPLA\*\] {
+    filament: *BasicPLA*;
+  }
+  .\[filament\:\*C1_CH_ABS\*\] {
+    filament: *C1 CH ABS*;
+  }
+  .\[filament\:\*C1_CH_ASA\*\] {
+    filament: *C1 CH ASA*;
+  }
+  .\[filament\:\*C1_CH_FLEX\*\] {
+    filament: *C1 CH FLEX*;
+  }
+  .\[filament\:\*C1_CH_PA\*\] {
+    filament: *C1 CH PA*;
+  }
+  .\[filament\:\*C1_CH_PC\*\] {
+    filament: *C1 CH PC*;
+  }
+  .\[filament\:\*C1_CH_PET\*\] {
+    filament: *C1 CH PET*;
+  }
+  .\[filament\:\*C1_CH_PLA\*\] {
+    filament: *C1 CH PLA*;
+  }
+  .\[filament\:\*C1_CH_PP\*\] {
+    filament: *C1 CH PP*;
+  }
+  .\[filament\:\*C1_SH_ABS\*\] {
+    filament: *C1 SH ABS*;
+  }
+  .\[filament\:\*C1_SH_ASA\*\] {
+    filament: *C1 SH ASA*;
+  }
+  .\[filament\:\*C1_SH_PA6\*\] {
+    filament: *C1 SH PA6*;
+  }
+  .\[filament\:\*C1_SH_PA6CF\*\] {
+    filament: *C1 SH PA6CF*;
+  }
+  .\[filament\:\*C1_SH_PA11\*\] {
+    filament: *C1 SH PA11*;
+  }
+  .\[filament\:\*C1_SH_PA11CF\*\] {
+    filament: *C1 SH PA11CF*;
+  }
+  .\[filament\:\*C1_SH_PC\*\] {
+    filament: *C1 SH PC*;
+  }
+  .\[filament\:\*C1_SH_PCCF\*\] {
+    filament: *C1 SH PCCF*;
+  }
+  .\[filament\:\*C1_SH_PP\*\] {
+    filament: *C1 SH PP*;
+  }
+  .\[filament\:\*C1_SH_PPCF\*\] {
+    filament: *C1 SH PPCF*;
+  }
+  .\[filament\:\*CFNYLON\*\] {
+    filament: *CFNYLON*;
+  }
+  .\[filament\:\*CFPETG\*\] {
+    filament: *CFPETG*;
+  }
+  .\[filament\:\*CFPLA\*\] {
+    filament: *CFPLA*;
+  }
+  .\[filament\:\*Coex\*\] {
+    filament: *Coex*;
+  }
+  .\[filament\:\*EMPTY\*\] {
+    filament: *EMPTY*;
+  }
+  .\[filament\:\*Essentium\*\] {
+    filament: *Essentium*;
+  }
+  .\[filament\:\*FLEX\*\] {
+    filament: *FLEX*;
+  }
+  .\[filament\:\*FLEX06PG\*\] {
+    filament: *FLEX06PG*;
+  }
+  .\[filament\:\*FLEX06PG4S\*\] {
+    filament: *FLEX06PG4S*;
+  }
+  .\[filament\:\*FLEX06PGC1\*\] {
+    filament: *FLEX06PGC1*;
+  }
+  .\[filament\:\*FLEX06XL\*\] {
+    filament: *FLEX06XL*;
+  }
+  .\[filament\:\*FLEX08PG\*\] {
+    filament: *FLEX08PG*;
+  }
+  .\[filament\:\*FLEX08PG4S\*\] {
+    filament: *FLEX08PG4S*;
+  }
+  .\[filament\:\*FLEX08PGC1\*\] {
+    filament: *FLEX08PGC1*;
+  }
+  .\[filament\:\*FLEX08XL\*\] {
+    filament: *FLEX08XL*;
+  }
+  .\[filament\:\*FLEXMINI\*\] {
+    filament: *FLEXMINI*;
+  }
+  .\[filament\:\*FLEXPG\*\] {
+    filament: *FLEXPG*;
+  }
+  .\[filament\:\*FLEXPG4S\*\] {
+    filament: *FLEXPG4S*;
+  }
+  .\[filament\:\*FLEXPGC1\*\] {
+    filament: *FLEXPGC1*;
+  }
+  .\[filament\:\*FLEXXL\*\] {
+    filament: *FLEXXL*;
+  }
+  .\[filament\:\*FLEX_flsunq\*\] {
+    filament: *FLEX flsunq*;
+  }
+  .\[filament\:\*FLEX_mega\*\] {
+    filament: *FLEX mega*;
+  }
+  .\[filament\:\*Generic\*\] {
+    filament: *Generic*;
+  }
+  .\[filament\:\*HS-PLA\*\] {
+    filament: *HS-PLA*;
+  }
+  .\[filament\:\*Jabil\*\] {
+    filament: *Jabil*;
+  }
+  .\[filament\:\*NYLON\*\] {
+    filament: *NYLON*;
+  }
+  .\[filament\:\*Nylon\*\] {
+    filament: *Nylon*;
+  }
+  .\[filament\:\*PA05HF\*\] {
+    filament: *PA05HF*;
+  }
+  .\[filament\:\*PA05HF4S\*\] {
+    filament: *PA05HF4S*;
+  }
+  .\[filament\:\*PA05HFC1\*\] {
+    filament: *PA05HFC1*;
+  }
+  .\[filament\:\*PA05HFXL\*\] {
+    filament: *PA05HFXL*;
+  }
+  .\[filament\:\*PA06HF\*\] {
+    filament: *PA06HF*;
+  }
+  .\[filament\:\*PA06HF4S\*\] {
+    filament: *PA06HF4S*;
+  }
+  .\[filament\:\*PA06HFC1\*\] {
+    filament: *PA06HFC1*;
+  }
+  .\[filament\:\*PA06HFXL\*\] {
+    filament: *PA06HFXL*;
+  }
+  .\[filament\:\*PA06PG\*\] {
+    filament: *PA06PG*;
+  }
+  .\[filament\:\*PA06PG4S\*\] {
+    filament: *PA06PG4S*;
+  }
+  .\[filament\:\*PA06PGC1\*\] {
+    filament: *PA06PGC1*;
+  }
+  .\[filament\:\*PA06XL\*\] {
+    filament: *PA06XL*;
+  }
+  .\[filament\:\*PA08HF\*\] {
+    filament: *PA08HF*;
+  }
+  .\[filament\:\*PA08HF4S\*\] {
+    filament: *PA08HF4S*;
+  }
+  .\[filament\:\*PA08HFC1\*\] {
+    filament: *PA08HFC1*;
+  }
+  .\[filament\:\*PA08HFXL\*\] {
+    filament: *PA08HFXL*;
+  }
+  .\[filament\:\*PA08PG\*\] {
+    filament: *PA08PG*;
+  }
+  .\[filament\:\*PA08PG4S\*\] {
+    filament: *PA08PG4S*;
+  }
+  .\[filament\:\*PA08PGC1\*\] {
+    filament: *PA08PGC1*;
+  }
+  .\[filament\:\*PA08XL\*\] {
+    filament: *PA08XL*;
+  }
+  .\[filament\:\*PAHF\*\] {
+    filament: *PAHF*;
+  }
+  .\[filament\:\*PAHF4S\*\] {
+    filament: *PAHF4S*;
+  }
+  .\[filament\:\*PAHFC1\*\] {
+    filament: *PAHFC1*;
+  }
+  .\[filament\:\*PAHFXL\*\] {
+    filament: *PAHFXL*;
+  }
+  .\[filament\:\*PAHF_AURA_PLA\*\] {
+    filament: *PAHF AURA PLA*;
+  }
+  .\[filament\:\*PAHF_Alzament_PLA\*\] {
+    filament: *PAHF Alzament PLA*;
+  }
+  .\[filament\:\*PAHF_BUDDY_PETG\*\] {
+    filament: *PAHF BUDDY PETG*;
+  }
+  .\[filament\:\*PAHF_BUDDY_PLA\*\] {
+    filament: *PAHF BUDDY PLA*;
+  }
+  .\[filament\:\*PAHF_BUDDY_PLASILK\*\] {
+    filament: *PAHF BUDDY PLASILK*;
+  }
+  .\[filament\:\*PAHF_Creality_HyperPLA\*\] {
+    filament: *PAHF Creality HyperPLA*;
+  }
+  .\[filament\:\*PAHF_Creality_PLA\*\] {
+    filament: *PAHF Creality PLA*;
+  }
+  .\[filament\:\*PAHF_DD_PETG\*\] {
+    filament: *PAHF DD PETG*;
+  }
+  .\[filament\:\*PAHF_Elegoo_PLA\*\] {
+    filament: *PAHF Elegoo PLA*;
+  }
+  .\[filament\:\*PAHF_Elegoo_RapidPLA\*\] {
+    filament: *PAHF Elegoo RapidPLA*;
+  }
+  .\[filament\:\*PAHF_Elegoo_Rapid_PETG\*\] {
+    filament: *PAHF Elegoo Rapid PETG*;
+  }
+  .\[filament\:\*PAHF_Jessie_PLA\*\] {
+    filament: *PAHF Jessie PLA*;
+  }
+  .\[filament\:\*PAHF_NUMAKERS_PLACF\*\] {
+    filament: *PAHF NUMAKERS PLACF*;
+  }
+  .\[filament\:\*PAHF_NUMAKERS_PLAMATTE\*\] {
+    filament: *PAHF NUMAKERS PLAMATTE*;
+  }
+  .\[filament\:\*PAHF_NUMAKERS_PLAPLUS\*\] {
+    filament: *PAHF NUMAKERS PLAPLUS*;
+  }
+  .\[filament\:\*PAHF_Overture_PETG\*\] {
+    filament: *PAHF Overture PETG*;
+  }
+  .\[filament\:\*PAHF_PolyTerra_PLA\*\] {
+    filament: *PAHF PolyTerra PLA*;
+  }
+  .\[filament\:\*PAHF_Spectrum_PCTG\*\] {
+    filament: *PAHF Spectrum PCTG*;
+  }
+  .\[filament\:\*PAHF_Sunlu_PETG\*\] {
+    filament: *PAHF Sunlu PETG*;
+  }
+  .\[filament\:\*PAHF_Sunlu_PLA\*\] {
+    filament: *PAHF Sunlu PLA*;
+  }
+  .\[filament\:\*PAHF_Sunlu_PLA20\*\] {
+    filament: *PAHF Sunlu PLA20*;
+  }
+  .\[filament\:\*PAHF_ecoPLA\*\] {
+    filament: *PAHF ecoPLA*;
+  }
+  .\[filament\:\*PAHF_esun_PLA\*\] {
+    filament: *PAHF esun PLA*;
+  }
+  .\[filament\:\*PAPG\*\] {
+    filament: *PAPG*;
+  }
+  .\[filament\:\*PAPG4S\*\] {
+    filament: *PAPG4S*;
+  }
+  .\[filament\:\*PAPGC1\*\] {
+    filament: *PAPGC1*;
+  }
+  .\[filament\:\*PAXL\*\] {
+    filament: *PAXL*;
+  }
+  .\[filament\:\*PA_3DFUEL_PETG\*\] {
+    filament: *PA 3DFUEL PETG*;
+  }
+  .\[filament\:\*PA_ABSHF\*\] {
+    filament: *PA ABSHF*;
+  }
+  .\[filament\:\*PA_AURA_PLA\*\] {
+    filament: *PA AURA PLA*;
+  }
+  .\[filament\:\*PA_Alzament_PLA\*\] {
+    filament: *PA Alzament PLA*;
+  }
+  .\[filament\:\*PA_BUDDY_PETG\*\] {
+    filament: *PA BUDDY PETG*;
+  }
+  .\[filament\:\*PA_BUDDY_PLA\*\] {
+    filament: *PA BUDDY PLA*;
+  }
+  .\[filament\:\*PA_BUDDY_PLASILK\*\] {
+    filament: *PA BUDDY PLASILK*;
+  }
+  .\[filament\:\*PA_Buddy3D_ABS\*\] {
+    filament: *PA Buddy3D ABS*;
+  }
+  .\[filament\:\*PA_Buddy3D_ASA\*\] {
+    filament: *PA Buddy3D ASA*;
+  }
+  .\[filament\:\*PA_Creality_HyperPLA\*\] {
+    filament: *PA Creality HyperPLA*;
+  }
+  .\[filament\:\*PA_Creality_PLA\*\] {
+    filament: *PA Creality PLA*;
+  }
+  .\[filament\:\*PA_DD_PETG\*\] {
+    filament: *PA DD PETG*;
+  }
+  .\[filament\:\*PA_DD_PLASilk\*\] {
+    filament: *PA DD PLASilk*;
+  }
+  .\[filament\:\*PA_Elegoo_PLA\*\] {
+    filament: *PA Elegoo PLA*;
+  }
+  .\[filament\:\*PA_Elegoo_RapidPLA\*\] {
+    filament: *PA Elegoo RapidPLA*;
+  }
+  .\[filament\:\*PA_Elegoo_Rapid_PETG\*\] {
+    filament: *PA Elegoo Rapid PETG*;
+  }
+  .\[filament\:\*PA_GenericPLA\*\] {
+    filament: *PA GenericPLA*;
+  }
+  .\[filament\:\*PA_Jessie_PLA\*\] {
+    filament: *PA Jessie PLA*;
+  }
+  .\[filament\:\*PA_NUMAKERS_PLACF\*\] {
+    filament: *PA NUMAKERS PLACF*;
+  }
+  .\[filament\:\*PA_NUMAKERS_PLAMATTE\*\] {
+    filament: *PA NUMAKERS PLAMATTE*;
+  }
+  .\[filament\:\*PA_NUMAKERS_PLAPLUS\*\] {
+    filament: *PA NUMAKERS PLAPLUS*;
+  }
+  .\[filament\:\*PA_NUMAKERS_PLASILK\*\] {
+    filament: *PA NUMAKERS PLASILK*;
+  }
+  .\[filament\:\*PA_Numakers_PLAwood\*\] {
+    filament: *PA Numakers PLAwood*;
+  }
+  .\[filament\:\*PA_Overture_PETG\*\] {
+    filament: *PA Overture PETG*;
+  }
+  .\[filament\:\*PA_PC\*\] {
+    filament: *PA PC*;
+  }
+  .\[filament\:\*PA_PETHF\*\] {
+    filament: *PA PETHF*;
+  }
+  .\[filament\:\*PA_PLAHF\*\] {
+    filament: *PA PLAHF*;
+  }
+  .\[filament\:\*PA_PP_Glass\*\] {
+    filament: *PA PP Glass*;
+  }
+  .\[filament\:\*PA_PolyTerra_PLA\*\] {
+    filament: *PA PolyTerra PLA*;
+  }
+  .\[filament\:\*PA_Spectrum_PCTG\*\] {
+    filament: *PA Spectrum PCTG*;
+  }
+  .\[filament\:\*PA_Sunlu_PETG\*\] {
+    filament: *PA Sunlu PETG*;
+  }
+  .\[filament\:\*PA_Sunlu_PLA\*\] {
+    filament: *PA Sunlu PLA*;
+  }
+  .\[filament\:\*PA_Sunlu_PLA20\*\] {
+    filament: *PA Sunlu PLA20*;
+  }
+  .\[filament\:\*PA_colorfabb_ASA\*\] {
+    filament: *PA colorfabb ASA*;
+  }
+  .\[filament\:\*PA_colorfabb_PLAHS\*\] {
+    filament: *PA colorfabb PLAHS*;
+  }
+  .\[filament\:\*PA_ecoPLA\*\] {
+    filament: *PA ecoPLA*;
+  }
+  .\[filament\:\*PA_esun_PLA\*\] {
+    filament: *PA esun PLA*;
+  }
+  .\[filament\:\*PC\*\] {
+    filament: *PC*;
+  }
+  .\[filament\:\*PC05HF\*\] {
+    filament: *PC05HF*;
+  }
+  .\[filament\:\*PC05HF4S\*\] {
+    filament: *PC05HF4S*;
+  }
+  .\[filament\:\*PC05HFC1\*\] {
+    filament: *PC05HFC1*;
+  }
+  .\[filament\:\*PC05HFXL\*\] {
+    filament: *PC05HFXL*;
+  }
+  .\[filament\:\*PC06HF\*\] {
+    filament: *PC06HF*;
+  }
+  .\[filament\:\*PC06HF4S\*\] {
+    filament: *PC06HF4S*;
+  }
+  .\[filament\:\*PC06HFC1\*\] {
+    filament: *PC06HFC1*;
+  }
+  .\[filament\:\*PC06HFXL\*\] {
+    filament: *PC06HFXL*;
+  }
+  .\[filament\:\*PC06PG\*\] {
+    filament: *PC06PG*;
+  }
+  .\[filament\:\*PC06PG4S\*\] {
+    filament: *PC06PG4S*;
+  }
+  .\[filament\:\*PC06PGC1\*\] {
+    filament: *PC06PGC1*;
+  }
+  .\[filament\:\*PC06XL\*\] {
+    filament: *PC06XL*;
+  }
+  .\[filament\:\*PC08HF\*\] {
+    filament: *PC08HF*;
+  }
+  .\[filament\:\*PC08HF4S\*\] {
+    filament: *PC08HF4S*;
+  }
+  .\[filament\:\*PC08HFC1\*\] {
+    filament: *PC08HFC1*;
+  }
+  .\[filament\:\*PC08HFXL\*\] {
+    filament: *PC08HFXL*;
+  }
+  .\[filament\:\*PC08PG\*\] {
+    filament: *PC08PG*;
+  }
+  .\[filament\:\*PC08PG4S\*\] {
+    filament: *PC08PG4S*;
+  }
+  .\[filament\:\*PC08PGC1\*\] {
+    filament: *PC08PGC1*;
+  }
+  .\[filament\:\*PC08XL\*\] {
+    filament: *PC08XL*;
+  }
+  .\[filament\:\*PCHF\*\] {
+    filament: *PCHF*;
+  }
+  .\[filament\:\*PCHF4S\*\] {
+    filament: *PCHF4S*;
+  }
+  .\[filament\:\*PCHFC1\*\] {
+    filament: *PCHFC1*;
+  }
+  .\[filament\:\*PCHFXL\*\] {
+    filament: *PCHFXL*;
+  }
+  .\[filament\:\*PCPG\*\] {
+    filament: *PCPG*;
+  }
+  .\[filament\:\*PCPG4S\*\] {
+    filament: *PCPG4S*;
+  }
+  .\[filament\:\*PCPGC1\*\] {
+    filament: *PCPGC1*;
+  }
+  .\[filament\:\*PCTG\*\] {
+    filament: *PCTG*;
+  }
+  .\[filament\:\*PCXL\*\] {
+    filament: *PCXL*;
+  }
+  .\[filament\:\*PET\*\] {
+    filament: *PET*;
+  }
+  .\[filament\:\*PET05HF\*\] {
+    filament: *PET05HF*;
+  }
+  .\[filament\:\*PET05HF4S\*\] {
+    filament: *PET05HF4S*;
+  }
+  .\[filament\:\*PET05HFC1\*\] {
+    filament: *PET05HFC1*;
+  }
+  .\[filament\:\*PET05HFXL\*\] {
+    filament: *PET05HFXL*;
+  }
+  .\[filament\:\*PET06\*\] {
+    filament: *PET06*;
+  }
+  .\[filament\:\*PET06HF\*\] {
+    filament: *PET06HF*;
+  }
+  .\[filament\:\*PET06HF4S\*\] {
+    filament: *PET06HF4S*;
+  }
+  .\[filament\:\*PET06HFC1\*\] {
+    filament: *PET06HFC1*;
+  }
+  .\[filament\:\*PET06HFXL\*\] {
+    filament: *PET06HFXL*;
+  }
+  .\[filament\:\*PET06PG\*\] {
+    filament: *PET06PG*;
+  }
+  .\[filament\:\*PET06PG4S\*\] {
+    filament: *PET06PG4S*;
+  }
+  .\[filament\:\*PET06PGC1\*\] {
+    filament: *PET06PGC1*;
+  }
+  .\[filament\:\*PET06XL\*\] {
+    filament: *PET06XL*;
+  }
+  .\[filament\:\*PET06XLNT\*\] {
+    filament: *PET06XLNT*;
+  }
+  .\[filament\:\*PET08HF\*\] {
+    filament: *PET08HF*;
+  }
+  .\[filament\:\*PET08HF4S\*\] {
+    filament: *PET08HF4S*;
+  }
+  .\[filament\:\*PET08HFC1\*\] {
+    filament: *PET08HFC1*;
+  }
+  .\[filament\:\*PET08HFXL\*\] {
+    filament: *PET08HFXL*;
+  }
+  .\[filament\:\*PET08PG\*\] {
+    filament: *PET08PG*;
+  }
+  .\[filament\:\*PET08PG4S\*\] {
+    filament: *PET08PG4S*;
+  }
+  .\[filament\:\*PET08PGC1\*\] {
+    filament: *PET08PGC1*;
+  }
+  .\[filament\:\*PET08XL\*\] {
+    filament: *PET08XL*;
+  }
+  .\[filament\:\*PET08XLNT\*\] {
+    filament: *PET08XLNT*;
+  }
+  .\[filament\:\*PETG\*\] {
+    filament: *PETG*;
+  }
+  .\[filament\:\*PETGHF\*\] {
+    filament: *PETGHF*;
+  }
+  .\[filament\:\*PETG_mega\*\] {
+    filament: *PETG mega*;
+  }
+  .\[filament\:\*PETHF\*\] {
+    filament: *PETHF*;
+  }
+  .\[filament\:\*PETHF4S\*\] {
+    filament: *PETHF4S*;
+  }
+  .\[filament\:\*PETHFC1\*\] {
+    filament: *PETHFC1*;
+  }
+  .\[filament\:\*PETHFXL\*\] {
+    filament: *PETHFXL*;
+  }
+  .\[filament\:\*PETMINI\*\] {
+    filament: *PETMINI*;
+  }
+  .\[filament\:\*PETMINI06\*\] {
+    filament: *PETMINI06*;
+  }
+  .\[filament\:\*PETMINIIS\*\] {
+    filament: *PETMINIIS*;
+  }
+  .\[filament\:\*PETMMU1\*\] {
+    filament: *PETMMU1*;
+  }
+  .\[filament\:\*PETPG\*\] {
+    filament: *PETPG*;
+  }
+  .\[filament\:\*PETPG4S\*\] {
+    filament: *PETPG4S*;
+  }
+  .\[filament\:\*PETPGC1\*\] {
+    filament: *PETPGC1*;
+  }
+  .\[filament\:\*PETXL\*\] {
+    filament: *PETXL*;
+  }
+  .\[filament\:\*PETXLNT\*\] {
+    filament: *PETXLNT*;
+  }
+  .\[filament\:\*PET_akossel\*\] {
+    filament: *PET akossel*;
+  }
+  .\[filament\:\*PET_flsunq\*\] {
+    filament: *PET flsunq*;
+  }
+  .\[filament\:\*PET_mega0\*\] {
+    filament: *PET mega0*;
+  }
+  .\[filament\:\*PG_MMU_NOHF\*\] {
+    filament: *PG MMU NOHF*;
+  }
+  .\[filament\:\*PG_MMU_NOHF4S\*\] {
+    filament: *PG MMU NOHF4S*;
+  }
+  .\[filament\:\*PG_MMU_NOHF06\*\] {
+    filament: *PG MMU NOHF06*;
+  }
+  .\[filament\:\*PG_MMU_NOHF06C1\*\] {
+    filament: *PG MMU NOHF06C1*;
+  }
+  .\[filament\:\*PG_MMU_NOHF064S\*\] {
+    filament: *PG MMU NOHF064S*;
+  }
+  .\[filament\:\*PG_MMU_NOHFC1\*\] {
+    filament: *PG MMU NOHFC1*;
+  }
+  .\[filament\:\*PG_NOHF\*\] {
+    filament: *PG NOHF*;
+  }
+  .\[filament\:\*PG_NOHF4S\*\] {
+    filament: *PG NOHF4S*;
+  }
+  .\[filament\:\*PG_NOHF06\*\] {
+    filament: *PG NOHF06*;
+  }
+  .\[filament\:\*PG_NOHF06C1\*\] {
+    filament: *PG NOHF06C1*;
+  }
+  .\[filament\:\*PG_NOHF08\*\] {
+    filament: *PG NOHF08*;
+  }
+  .\[filament\:\*PG_NOHF08C1\*\] {
+    filament: *PG NOHF08C1*;
+  }
+  .\[filament\:\*PG_NOHF064S\*\] {
+    filament: *PG NOHF064S*;
+  }
+  .\[filament\:\*PG_NOHF084S\*\] {
+    filament: *PG NOHF084S*;
+  }
+  .\[filament\:\*PG_NOHFC1\*\] {
+    filament: *PG NOHFC1*;
+  }
+  .\[filament\:\*PLA\*\] {
+    filament: *PLA*;
+  }
+  .\[filament\:\*PLA\+\*\] {
+    filament: *PLA+*;
+  }
+  .\[filament\:\*PLA05HF\*\] {
+    filament: *PLA05HF*;
+  }
+  .\[filament\:\*PLA05HF4S\*\] {
+    filament: *PLA05HF4S*;
+  }
+  .\[filament\:\*PLA05HFC1\*\] {
+    filament: *PLA05HFC1*;
+  }
+  .\[filament\:\*PLA05HFXL\*\] {
+    filament: *PLA05HFXL*;
+  }
+  .\[filament\:\*PLA06HF\*\] {
+    filament: *PLA06HF*;
+  }
+  .\[filament\:\*PLA06HF4S\*\] {
+    filament: *PLA06HF4S*;
+  }
+  .\[filament\:\*PLA06HFC1\*\] {
+    filament: *PLA06HFC1*;
+  }
+  .\[filament\:\*PLA06HFXL\*\] {
+    filament: *PLA06HFXL*;
+  }
+  .\[filament\:\*PLA06PG\*\] {
+    filament: *PLA06PG*;
+  }
+  .\[filament\:\*PLA06PG4S\*\] {
+    filament: *PLA06PG4S*;
+  }
+  .\[filament\:\*PLA06PGC1\*\] {
+    filament: *PLA06PGC1*;
+  }
+  .\[filament\:\*PLA06XL\*\] {
+    filament: *PLA06XL*;
+  }
+  .\[filament\:\*PLA08HF\*\] {
+    filament: *PLA08HF*;
+  }
+  .\[filament\:\*PLA08HF4S\*\] {
+    filament: *PLA08HF4S*;
+  }
+  .\[filament\:\*PLA08HFC1\*\] {
+    filament: *PLA08HFC1*;
+  }
+  .\[filament\:\*PLA08HFXL\*\] {
+    filament: *PLA08HFXL*;
+  }
+  .\[filament\:\*PLA08PG\*\] {
+    filament: *PLA08PG*;
+  }
+  .\[filament\:\*PLA08PG4S\*\] {
+    filament: *PLA08PG4S*;
+  }
+  .\[filament\:\*PLA08PGC1\*\] {
+    filament: *PLA08PGC1*;
+  }
+  .\[filament\:\*PLA08XL\*\] {
+    filament: *PLA08XL*;
+  }
+  .\[filament\:\*PLA225\*\] {
+    filament: *PLA225*;
+  }
+  .\[filament\:\*PLAHF\*\] {
+    filament: *PLAHF*;
+  }
+  .\[filament\:\*PLAHF4S\*\] {
+    filament: *PLAHF4S*;
+  }
+  .\[filament\:\*PLAHFC1\*\] {
+    filament: *PLAHFC1*;
+  }
+  .\[filament\:\*PLAHFXL\*\] {
+    filament: *PLAHFXL*;
+  }
+  .\[filament\:\*PLAIS\*\] {
+    filament: *PLAIS*;
+  }
+  .\[filament\:\*PLAPG\*\] {
+    filament: *PLAPG*;
+  }
+  .\[filament\:\*PLAPG4S\*\] {
+    filament: *PLAPG4S*;
+  }
+  .\[filament\:\*PLAPGC1\*\] {
+    filament: *PLAPGC1*;
+  }
+  .\[filament\:\*PLAXL\*\] {
+    filament: *PLAXL*;
+  }
+  .\[filament\:\*PLA_4max\*\] {
+    filament: *PLA 4max*;
+  }
+  .\[filament\:\*PLA_VASE_flsunq\*\] {
+    filament: *PLA VASE flsunq*;
+  }
+  .\[filament\:\*PLA_akossel\*\] {
+    filament: *PLA akossel*;
+  }
+  .\[filament\:\*PLA_flsunq\*\] {
+    filament: *PLA flsunq*;
+  }
+  .\[filament\:\*PLA_mega\*\] {
+    filament: *PLA mega*;
+  }
+  .\[filament\:\*PLA_mega0\*\] {
+    filament: *PLA mega0*;
+  }
+  .\[filament\:\*PP06PG\*\] {
+    filament: *PP06PG*;
+  }
+  .\[filament\:\*PP06PG4S\*\] {
+    filament: *PP06PG4S*;
+  }
+  .\[filament\:\*PP06PGC1\*\] {
+    filament: *PP06PGC1*;
+  }
+  .\[filament\:\*PP06XL\*\] {
+    filament: *PP06XL*;
+  }
+  .\[filament\:\*PP08PG\*\] {
+    filament: *PP08PG*;
+  }
+  .\[filament\:\*PP08PG4S\*\] {
+    filament: *PP08PG4S*;
+  }
+  .\[filament\:\*PP08PGC1\*\] {
+    filament: *PP08PGC1*;
+  }
+  .\[filament\:\*PP08XL\*\] {
+    filament: *PP08XL*;
+  }
+  .\[filament\:\*PPPG\*\] {
+    filament: *PPPG*;
+  }
+  .\[filament\:\*PPPG4S\*\] {
+    filament: *PPPG4S*;
+  }
+  .\[filament\:\*PPPGC1\*\] {
+    filament: *PPPGC1*;
+  }
+  .\[filament\:\*PPXL\*\] {
+    filament: *PPXL*;
+  }
+  .\[filament\:\*PVA\*\] {
+    filament: *PVA*;
+  }
+  .\[filament\:\*PVAXL\*\] {
+    filament: *PVAXL*;
+  }
+  .\[filament\:\*Polymaker\*\] {
+    filament: *Polymaker*;
+  }
+  .\[filament\:\*SPLA_flsunq\*\] {
+    filament: *SPLA flsunq*;
+  }
+  .\[filament\:\*TPU\*\] {
+    filament: *TPU*;
+  }
+  .\[filament\:\*TPU90A\*\] {
+    filament: *TPU90A*;
+  }
+  .\[filament\:\*Taulman\*\] {
+    filament: *Taulman*;
+  }
+  .\[filament\:\*WOODFILLPLA\*\] {
+    filament: *WOODFILLPLA*;
+  }
+  .\[filament\:\*XL_NOHF\*\] {
+    filament: *XL NOHF*;
+  }
+  .\[filament\:\*XL_NOHF06\*\] {
+    filament: *XL NOHF06*;
+  }
+  .\[filament\:\*XL_NOHF08\*\] {
+    filament: *XL NOHF08*;
+  }
+  .\[filament\:\*common\*\] {
+    filament: *common*;
+  }
+  .\[filament\:\*common_4max\*\] {
+    filament: *common 4max*;
+  }
+  .\[filament\:\*common_akossel\*\] {
+    filament: *common akossel*;
+  }
+  .\[filament\:\*common_flsunq\*\] {
+    filament: *common flsunq*;
+  }
+  .\[filament\:\*common_mega\*\] {
+    filament: *common mega*;
+  }
+  .\[filament\:\*common_mega0\*\] {
+    filament: *common mega0*;
+  }
+  .\[filament\:\*common_x3\*\] {
+    filament: *common x3*;
+  }
+  .\[filament\:\*common_x3_x4\*\] {
+    filament: *common x3 x4*;
+  }
+  .\[filament\:\*common_x4\*\] {
+    filament: *common x4*;
+  }
+  .\[filament\:\*fdm_filament_abs\*\] {
+    filament: *fdm filament abs*;
+  }
+  .\[filament\:\*fdm_filament_asa\*\] {
+    filament: *fdm filament asa*;
+  }
+  .\[filament\:\*fdm_filament_common\*\] {
+    filament: *fdm filament common*;
+  }
+  .\[filament\:\*fdm_filament_pa\*\] {
+    filament: *fdm filament pa*;
+  }
+  .\[filament\:\*fdm_filament_pet\*\] {
+    filament: *fdm filament pet*;
+  }
+  .\[filament\:\*fdm_filament_petg\*\] {
+    filament: *fdm filament petg*;
+  }
+  .\[filament\:\*fdm_filament_pla\*\] {
+    filament: *fdm filament pla*;
+  }
+  .\[filament\:\*fdm_filament_pla_eco\*\] {
+    filament: *fdm filament pla eco*;
+  }
+  .\[filament\:\*fdm_filament_pva\*\] {
+    filament: *fdm filament pva*;
+  }
+  .\[filament\:\*fdm_filament_tpu\*\] {
+    filament: *fdm filament tpu*;
+  }
+  .\[filament\:\*fillPLA\*\] {
+    filament: *fillPLA*;
+  }
+  .\[filament\:\*kvpABS\*\] {
+    filament: *kvpABS*;
+  }
+  .\[filament\:\*legacy_common\*\] {
+    filament: *legacy common*;
+  }
+  .\[filament\:SemiFlex\] {
+    filament: SemiFlex;
+  }
+  .\[filament\:VOXELPETG\+\] {
+    filament: VOXELPETG+;
+  }
+  .\[filament\:VOXELPLA\+\] {
+    filament: VOXELPLA+;
+  }
+  .\[hint\:Ironing\] {
+    hint: Ironing;
+  }
+  .\[hint\:Mirror\] {
+    hint: Mirror;
+  }
+  .\[print\:\*0\.2mm\*\] {
+    print: *0.2mm*;
+  }
+  .\[print\:\*0\.2nozzle\*\] {
+    print: *0.2nozzle*;
+  }
+  .\[print\:\*0\.3mm\*\] {
+    print: *0.3mm*;
+  }
+  .\[print\:\*0\.3nozzle\*\] {
+    print: *0.3nozzle*;
+  }
+  .\[print\:\*0\.3nozzleSV01\*\] {
+    print: *0.3nozzleSV01*;
+  }
+  .\[print\:\*0\.3nozzleSV02\*\] {
+    print: *0.3nozzleSV02*;
+  }
+  .\[print\:\*0\.3nozzleSV03\*\] {
+    print: *0.3nozzleSV03*;
+  }
+  .\[print\:\*0\.3nozzleSV04\*\] {
+    print: *0.3nozzleSV04*;
+  }
+  .\[print\:\*0\.3nozzleSV05\*\] {
+    print: *0.3nozzleSV05*;
+  }
+  .\[print\:\*0\.3nozzleSV06\*\] {
+    print: *0.3nozzleSV06*;
+  }
+  .\[print\:\*0\.3nozzleXL\*\] {
+    print: *0.3nozzleXL*;
+  }
+  .\[print\:\*0\.4mm\*\] {
+    print: *0.4mm*;
+  }
+  .\[print\:\*0\.4n\*\] {
+    print: *0.4n*;
+  }
+  .\[print\:\*0\.4nozzle\*\] {
+    print: *0.4nozzle*;
+  }
+  .\[print\:\*0\.4nozzleXL\*\] {
+    print: *0.4nozzleXL*;
+  }
+  .\[print\:\*0\.05mm\*\] {
+    print: *0.05mm*;
+  }
+  .\[print\:\*0\.5mm\*\] {
+    print: *0.5mm*;
+  }
+  .\[print\:\*0\.5nozzle\*\] {
+    print: *0.5nozzle*;
+  }
+  .\[print\:\*0\.5nozzleXL\*\] {
+    print: *0.5nozzleXL*;
+  }
+  .\[print\:\*0\.06mm\*\] {
+    print: *0.06mm*;
+  }
+  .\[print\:\*0\.6mm\*\] {
+    print: *0.6mm*;
+  }
+  .\[print\:\*0\.6n\*\] {
+    print: *0.6n*;
+  }
+  .\[print\:\*0\.6nozzle\*\] {
+    print: *0.6nozzle*;
+  }
+  .\[print\:\*0\.6nozzleFLSUN\*\] {
+    print: *0.6nozzleFLSUN*;
+  }
+  .\[print\:\*0\.6nozzleMINI\*\] {
+    print: *0.6nozzleMINI*;
+  }
+  .\[print\:\*0\.6nozzleMK3\*\] {
+    print: *0.6nozzleMK3*;
+  }
+  .\[print\:\*0\.6nozzleMK4\*\] {
+    print: *0.6nozzleMK4*;
+  }
+  .\[print\:\*0\.6nozzleSV01\*\] {
+    print: *0.6nozzleSV01*;
+  }
+  .\[print\:\*0\.6nozzleSV02\*\] {
+    print: *0.6nozzleSV02*;
+  }
+  .\[print\:\*0\.6nozzleSV03\*\] {
+    print: *0.6nozzleSV03*;
+  }
+  .\[print\:\*0\.6nozzleSV04\*\] {
+    print: *0.6nozzleSV04*;
+  }
+  .\[print\:\*0\.6nozzleSV05\*\] {
+    print: *0.6nozzleSV05*;
+  }
+  .\[print\:\*0\.6nozzleSV06\*\] {
+    print: *0.6nozzleSV06*;
+  }
+  .\[print\:\*0\.6nozzleXL\*\] {
+    print: *0.6nozzleXL*;
+  }
+  .\[print\:\*0\.07mm\*\] {
+    print: *0.07mm*;
+  }
+  .\[print\:\*0\.08mm\*\] {
+    print: *0.08mm*;
+  }
+  .\[print\:\*0\.08mm_akossel\*\] {
+    print: *0.08mm akossel*;
+  }
+  .\[print\:\*0\.08mm_flsunq\*\] {
+    print: *0.08mm flsunq*;
+  }
+  .\[print\:\*0\.8mm\*\] {
+    print: *0.8mm*;
+  }
+  .\[print\:\*0\.8n\*\] {
+    print: *0.8n*;
+  }
+  .\[print\:\*0\.8nozzle\*\] {
+    print: *0.8nozzle*;
+  }
+  .\[print\:\*0\.8nozzleMINI\*\] {
+    print: *0.8nozzleMINI*;
+  }
+  .\[print\:\*0\.8nozzleMK4\*\] {
+    print: *0.8nozzleMK4*;
+  }
+  .\[print\:\*0\.8nozzleSV01\*\] {
+    print: *0.8nozzleSV01*;
+  }
+  .\[print\:\*0\.8nozzleSV02\*\] {
+    print: *0.8nozzleSV02*;
+  }
+  .\[print\:\*0\.8nozzleSV03\*\] {
+    print: *0.8nozzleSV03*;
+  }
+  .\[print\:\*0\.8nozzleSV04\*\] {
+    print: *0.8nozzleSV04*;
+  }
+  .\[print\:\*0\.8nozzleSV05\*\] {
+    print: *0.8nozzleSV05*;
+  }
+  .\[print\:\*0\.8nozzleSV06\*\] {
+    print: *0.8nozzleSV06*;
+  }
+  .\[print\:\*0\.8nozzleXL\*\] {
+    print: *0.8nozzleXL*;
+  }
+  .\[print\:\*0\.10mm\*\] {
+    print: *0.10mm*;
+  }
+  .\[print\:\*0\.10mm_mega0\*\] {
+    print: *0.10mm mega0*;
+  }
+  .\[print\:\*0\.12mm\*\] {
+    print: *0.12mm*;
+  }
+  .\[print\:\*0\.15mm\*\] {
+    print: *0.15mm*;
+  }
+  .\[print\:\*0\.15mm_mega\*\] {
+    print: *0.15mm mega*;
+  }
+  .\[print\:\*0\.15mm_vase_flsunq\*\] {
+    print: *0.15mm vase flsunq*;
+  }
+  .\[print\:\*0\.16mm\*\] {
+    print: *0.16mm*;
+  }
+  .\[print\:\*0\.16mm_akossel\*\] {
+    print: *0.16mm akossel*;
+  }
+  .\[print\:\*0\.16mm_flsunq\*\] {
+    print: *0.16mm flsunq*;
+  }
+  .\[print\:\*0\.20mm\*\] {
+    print: *0.20mm*;
+  }
+  .\[print\:\*0\.20mm_akossel\*\] {
+    print: *0.20mm akossel*;
+  }
+  .\[print\:\*0\.20mm_flsunq\*\] {
+    print: *0.20mm flsunq*;
+  }
+  .\[print\:\*0\.20mm_mega\*\] {
+    print: *0.20mm mega*;
+  }
+  .\[print\:\*0\.20mm_mega0\*\] {
+    print: *0.20mm mega0*;
+  }
+  .\[print\:\*0\.24mm\*\] {
+    print: *0.24mm*;
+  }
+  .\[print\:\*0\.24mm_akossel\*\] {
+    print: *0.24mm akossel*;
+  }
+  .\[print\:\*0\.24mm_flsunq\*\] {
+    print: *0.24mm flsunq*;
+  }
+  .\[print\:\*0\.25mm\*\] {
+    print: *0.25mm*;
+  }
+  .\[print\:\*0\.25nozzle\*\] {
+    print: *0.25nozzle*;
+  }
+  .\[print\:\*0\.25nozzleMINI\*\] {
+    print: *0.25nozzleMINI*;
+  }
+  .\[print\:\*0\.25nozzleMK3\*\] {
+    print: *0.25nozzleMK3*;
+  }
+  .\[print\:\*0\.25nozzleMK4\*\] {
+    print: *0.25nozzleMK4*;
+  }
+  .\[print\:\*0\.25nozzleXL\*\] {
+    print: *0.25nozzleXL*;
+  }
+  .\[print\:\*0\.28mm\*\] {
+    print: *0.28mm*;
+  }
+  .\[print\:\*0\.30mm\*\] {
+    print: *0.30mm*;
+  }
+  .\[print\:\*0\.30mm_akossel\*\] {
+    print: *0.30mm akossel*;
+  }
+  .\[print\:\*0\.30mm_flsunq\*\] {
+    print: *0.30mm flsunq*;
+  }
+  .\[print\:\*0\.30mm_mega\*\] {
+    print: *0.30mm mega*;
+  }
+  .\[print\:\*0\.30mm_mega0\*\] {
+    print: *0.30mm mega0*;
+  }
+  .\[print\:\*0\.32mm\*\] {
+    print: *0.32mm*;
+  }
+  .\[print\:\*0\.35mm\*\] {
+    print: *0.35mm*;
+  }
+  .\[print\:\*0\.35mm_flsunq\*\] {
+    print: *0.35mm flsunq*;
+  }
+  .\[print\:\*0\.36mm\*\] {
+    print: *0.36mm*;
+  }
+  .\[print\:\*0\.40mm\*\] {
+    print: *0.40mm*;
+  }
+  .\[print\:\*0\.40mm_flsunq\*\] {
+    print: *0.40mm flsunq*;
+  }
+  .\[print\:\*0\.40nozzle\*\] {
+    print: *0.40nozzle*;
+  }
+  .\[print\:\*0\.44mm\*\] {
+    print: *0.44mm*;
+  }
+  .\[print\:\*0\.50nozzle\*\] {
+    print: *0.50nozzle*;
+  }
+  .\[print\:\*0\.75nozzle\*\] {
+    print: *0.75nozzle*;
+  }
+  .\[print\:\*1\.0n\*\] {
+    print: *1.0n*;
+  }
+  .\[print\:\*1\.0nozzle\*\] {
+    print: *1.0nozzle*;
+  }
+  .\[print\:\*1\.2nozzle\*\] {
+    print: *1.2nozzle*;
+  }
+  .\[print\:\*04mmu35\*\] {
+    print: *04mmu35*;
+  }
+  .\[print\:\*C1\*\] {
+    print: *C1*;
+  }
+  .\[print\:\*C1L\*\] {
+    print: *C1L*;
+  }
+  .\[print\:\*C1L_03\*\] {
+    print: *C1L 03*;
+  }
+  .\[print\:\*C1L_04\*\] {
+    print: *C1L 04*;
+  }
+  .\[print\:\*C1L_05\*\] {
+    print: *C1L 05*;
+  }
+  .\[print\:\*C1L_06\*\] {
+    print: *C1L 06*;
+  }
+  .\[print\:\*C1L_08\*\] {
+    print: *C1L 08*;
+  }
+  .\[print\:\*C1L_025\*\] {
+    print: *C1L 025*;
+  }
+  .\[print\:\*C1L_BALANCED\*\] {
+    print: *C1L BALANCED*;
+  }
+  .\[print\:\*C1L_HF04\*\] {
+    print: *C1L HF04*;
+  }
+  .\[print\:\*C1L_HF05\*\] {
+    print: *C1L HF05*;
+  }
+  .\[print\:\*C1L_HF06\*\] {
+    print: *C1L HF06*;
+  }
+  .\[print\:\*C1L_HF08\*\] {
+    print: *C1L HF08*;
+  }
+  .\[print\:\*C1L_SPEED\*\] {
+    print: *C1L SPEED*;
+  }
+  .\[print\:\*C1L_STR\*\] {
+    print: *C1L STR*;
+  }
+  .\[print\:\*C1L_Shared04\*\] {
+    print: *C1L Shared04*;
+  }
+  .\[print\:\*C1L_Shared05\*\] {
+    print: *C1L Shared05*;
+  }
+  .\[print\:\*C1L_Shared06\*\] {
+    print: *C1L Shared06*;
+  }
+  .\[print\:\*C1L_Shared08\*\] {
+    print: *C1L Shared08*;
+  }
+  .\[print\:\*C1_03\*\] {
+    print: *C1 03*;
+  }
+  .\[print\:\*C1_04\*\] {
+    print: *C1 04*;
+  }
+  .\[print\:\*C1_05\*\] {
+    print: *C1 05*;
+  }
+  .\[print\:\*C1_06\*\] {
+    print: *C1 06*;
+  }
+  .\[print\:\*C1_08\*\] {
+    print: *C1 08*;
+  }
+  .\[print\:\*C1_025\*\] {
+    print: *C1 025*;
+  }
+  .\[print\:\*C1_BALANCED\*\] {
+    print: *C1 BALANCED*;
+  }
+  .\[print\:\*C1_HF04\*\] {
+    print: *C1 HF04*;
+  }
+  .\[print\:\*C1_HF05\*\] {
+    print: *C1 HF05*;
+  }
+  .\[print\:\*C1_HF06\*\] {
+    print: *C1 HF06*;
+  }
+  .\[print\:\*C1_HF08\*\] {
+    print: *C1 HF08*;
+  }
+  .\[print\:\*C1_SPEED\*\] {
+    print: *C1 SPEED*;
+  }
+  .\[print\:\*C1_STR\*\] {
+    print: *C1 STR*;
+  }
+  .\[print\:\*C1_Shared04\*\] {
+    print: *C1 Shared04*;
+  }
+  .\[print\:\*C1_Shared05\*\] {
+    print: *C1 Shared05*;
+  }
+  .\[print\:\*C1_Shared06\*\] {
+    print: *C1 Shared06*;
+  }
+  .\[print\:\*C1_Shared08\*\] {
+    print: *C1 Shared08*;
+  }
+  .\[print\:\*CORE_XY\*\] {
+    print: *CORE XY*;
+  }
+  .\[print\:\*CORE_XY_03\*\] {
+    print: *CORE XY 03*;
+  }
+  .\[print\:\*CORE_XY_025\*\] {
+    print: *CORE XY 025*;
+  }
+  .\[print\:\*CORE_XY_DETAIL_0\.05\@0\.25\*\] {
+    print: *CORE XY DETAIL 0.05@0.25*;
+  }
+  .\[print\:\*CORE_XY_DETAIL_0\.07\@0\.25\*\] {
+    print: *CORE XY DETAIL 0.07@0.25*;
+  }
+  .\[print\:\*CORE_XY_DETAIL_0\.10\@0\.4\*\] {
+    print: *CORE XY DETAIL 0.10@0.4*;
+  }
+  .\[print\:\*CORE_XY_DETAIL_0\.30\@0\.8\*\] {
+    print: *CORE XY DETAIL 0.30@0.8*;
+  }
+  .\[print\:\*CORE_XY_DRAFT_0\.28\@HF0\.4\*\] {
+    print: *CORE XY DRAFT 0.28@HF0.4*;
+  }
+  .\[print\:\*CORE_XY_DRAFT_0\.55\@0\.8\*\] {
+    print: *CORE XY DRAFT 0.55@0.8*;
+  }
+  .\[print\:\*CORE_XY_SPEED\*\] {
+    print: *CORE XY SPEED*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.12\@0\.25\*\] {
+    print: *CORE XY SPEED 0.12@0.25*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.15\@0\.4\*\] {
+    print: *CORE XY SPEED 0.15@0.4*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.15\@0\.25\*\] {
+    print: *CORE XY SPEED 0.15@0.25*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.15\@HF0\.4\*\] {
+    print: *CORE XY SPEED 0.15@HF0.4*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.16\@0\.3\*\] {
+    print: *CORE XY SPEED 0.16@0.3*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@0\.3\*\] {
+    print: *CORE XY SPEED 0.20@0.3*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@0\.4\*\] {
+    print: *CORE XY SPEED 0.20@0.4*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@0\.5\*\] {
+    print: *CORE XY SPEED 0.20@0.5*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@0\.6\*\] {
+    print: *CORE XY SPEED 0.20@0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@HF0\.4\*\] {
+    print: *CORE XY SPEED 0.20@HF0.4*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@HF0\.5\*\] {
+    print: *CORE XY SPEED 0.20@HF0.5*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.20\@HF0\.6\*\] {
+    print: *CORE XY SPEED 0.20@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.25\@0\.5\*\] {
+    print: *CORE XY SPEED 0.25@0.5*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.25\@0\.6\*\] {
+    print: *CORE XY SPEED 0.25@0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.25\@HF0\.4\*\] {
+    print: *CORE XY SPEED 0.25@HF0.4*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.25\@HF0\.5\*\] {
+    print: *CORE XY SPEED 0.25@HF0.5*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.25\@HF0\.6\*\] {
+    print: *CORE XY SPEED 0.25@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.30\@HF0\.8\*\] {
+    print: *CORE XY SPEED 0.30@HF0.8*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.32\@0\.6\*\] {
+    print: *CORE XY SPEED 0.32@0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.32\@HF0\.5\*\] {
+    print: *CORE XY SPEED 0.32@HF0.5*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.32\@HF0\.6\*\] {
+    print: *CORE XY SPEED 0.32@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.40\@0\.8\*\] {
+    print: *CORE XY SPEED 0.40@0.8*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.40\@HF0\.6\*\] {
+    print: *CORE XY SPEED 0.40@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.40\@HF0\.8\*\] {
+    print: *CORE XY SPEED 0.40@HF0.8*;
+  }
+  .\[print\:\*CORE_XY_SPEED_0\.55\@HF0\.8\*\] {
+    print: *CORE XY SPEED 0.55@HF0.8*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL\*\] {
+    print: *CORE XY STRUCTURAL*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.10\@0\.5\*\] {
+    print: *CORE XY STRUCTURAL 0.10@0.5*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.12\@0\.3\*\] {
+    print: *CORE XY STRUCTURAL 0.12@0.3*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.12\@0\.25\*\] {
+    print: *CORE XY STRUCTURAL 0.12@0.25*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.15\@0\.4\*\] {
+    print: *CORE XY STRUCTURAL 0.15@0.4*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.15\@0\.5\*\] {
+    print: *CORE XY STRUCTURAL 0.15@0.5*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.15\@0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.15@0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.15\@0\.25\*\] {
+    print: *CORE XY STRUCTURAL 0.15@0.25*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.16\@0\.3\*\] {
+    print: *CORE XY STRUCTURAL 0.16@0.3*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.20\@0\.3\*\] {
+    print: *CORE XY STRUCTURAL 0.20@0.3*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.20\@0\.4\*\] {
+    print: *CORE XY STRUCTURAL 0.20@0.4*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.20\@0\.5\*\] {
+    print: *CORE XY STRUCTURAL 0.20@0.5*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.20\@0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.20@0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.25\@0\.5\*\] {
+    print: *CORE XY STRUCTURAL 0.25@0.5*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.25\@0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.25@0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.25\@HF0\.4\*\] {
+    print: *CORE XY STRUCTURAL 0.25@HF0.4*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.30\@HF0\.8\*\] {
+    print: *CORE XY STRUCTURAL 0.30@HF0.8*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.32\@0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.32@0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.32\@HF0\.5\*\] {
+    print: *CORE XY STRUCTURAL 0.32@HF0.5*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.32\@HF0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.32@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.40\@HF0\.6\*\] {
+    print: *CORE XY STRUCTURAL 0.40@HF0.6*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.40\@HF0\.8\*\] {
+    print: *CORE XY STRUCTURAL 0.40@HF0.8*;
+  }
+  .\[print\:\*CORE_XY_STRUCTURAL_0\.55\@HF0\.8\*\] {
+    print: *CORE XY STRUCTURAL 0.55@HF0.8*;
+  }
+  .\[print\:\*CORE_XZ\*\] {
+    print: *CORE XZ*;
+  }
+  .\[print\:\*CORE_XZ_03\*\] {
+    print: *CORE XZ 03*;
+  }
+  .\[print\:\*CORE_XZ_04\*\] {
+    print: *CORE XZ 04*;
+  }
+  .\[print\:\*CORE_XZ_05\*\] {
+    print: *CORE XZ 05*;
+  }
+  .\[print\:\*CORE_XZ_06\*\] {
+    print: *CORE XZ 06*;
+  }
+  .\[print\:\*CORE_XZ_08\*\] {
+    print: *CORE XZ 08*;
+  }
+  .\[print\:\*CORE_XZ_025\*\] {
+    print: *CORE XZ 025*;
+  }
+  .\[print\:\*FAST\*\] {
+    print: *FAST*;
+  }
+  .\[print\:\*High-speed\*\] {
+    print: *High-speed*;
+  }
+  .\[print\:\*M1_speed\*\] {
+    print: *M1 speed*;
+  }
+  .\[print\:\*MINI\*\] {
+    print: *MINI*;
+  }
+  .\[print\:\*MINIIS_common\*\] {
+    print: *MINIIS common*;
+  }
+  .\[print\:\*MINIIS_common06\*\] {
+    print: *MINIIS common06*;
+  }
+  .\[print\:\*MINIIS_common08\*\] {
+    print: *MINIIS common08*;
+  }
+  .\[print\:\*MINIIS_common025\*\] {
+    print: *MINIIS common025*;
+  }
+  .\[print\:\*MK3\*\] {
+    print: *MK3*;
+  }
+  .\[print\:\*MK3\.5\*\] {
+    print: *MK3.5*;
+  }
+  .\[print\:\*MK3\.5_common\*\] {
+    print: *MK3.5 common*;
+  }
+  .\[print\:\*MK3\.5_common03\*\] {
+    print: *MK3.5 common03*;
+  }
+  .\[print\:\*MK3\.5_common05\*\] {
+    print: *MK3.5 common05*;
+  }
+  .\[print\:\*MK3\.5_common06\*\] {
+    print: *MK3.5 common06*;
+  }
+  .\[print\:\*MK3\.5_common08\*\] {
+    print: *MK3.5 common08*;
+  }
+  .\[print\:\*MK3\.5_common025\*\] {
+    print: *MK3.5 common025*;
+  }
+  .\[print\:\*MK4\*\] {
+    print: *MK4*;
+  }
+  .\[print\:\*MK4IS_common\*\] {
+    print: *MK4IS common*;
+  }
+  .\[print\:\*MK4IS_common03\*\] {
+    print: *MK4IS common03*;
+  }
+  .\[print\:\*MK4IS_common05\*\] {
+    print: *MK4IS common05*;
+  }
+  .\[print\:\*MK4IS_common06\*\] {
+    print: *MK4IS common06*;
+  }
+  .\[print\:\*MK4IS_common08\*\] {
+    print: *MK4IS common08*;
+  }
+  .\[print\:\*MK4IS_common025\*\] {
+    print: *MK4IS common025*;
+  }
+  .\[print\:\*MK4S_03\*\] {
+    print: *MK4S 03*;
+  }
+  .\[print\:\*MK4S_04\*\] {
+    print: *MK4S 04*;
+  }
+  .\[print\:\*MK4S_05\*\] {
+    print: *MK4S 05*;
+  }
+  .\[print\:\*MK4S_06\*\] {
+    print: *MK4S 06*;
+  }
+  .\[print\:\*MK4S_08\*\] {
+    print: *MK4S 08*;
+  }
+  .\[print\:\*MK4S_025\*\] {
+    print: *MK4S 025*;
+  }
+  .\[print\:\*MK4S_HF04\*\] {
+    print: *MK4S HF04*;
+  }
+  .\[print\:\*MK4S_HF05\*\] {
+    print: *MK4S HF05*;
+  }
+  .\[print\:\*MK4S_HF06\*\] {
+    print: *MK4S HF06*;
+  }
+  .\[print\:\*MK4S_HF08\*\] {
+    print: *MK4S HF08*;
+  }
+  .\[print\:\*MK4S_Shared04\*\] {
+    print: *MK4S Shared04*;
+  }
+  .\[print\:\*MK4S_Shared05\*\] {
+    print: *MK4S Shared05*;
+  }
+  .\[print\:\*MK4S_Shared06\*\] {
+    print: *MK4S Shared06*;
+  }
+  .\[print\:\*MK4S_Shared08\*\] {
+    print: *MK4S Shared08*;
+  }
+  .\[print\:\*MK306\*\] {
+    print: *MK306*;
+  }
+  .\[print\:\*Multi-extruder\*\] {
+    print: *Multi-extruder*;
+  }
+  .\[print\:\*Q5\*\] {
+    print: *Q5*;
+  }
+  .\[print\:\*QQSP\*\] {
+    print: *QQSP*;
+  }
+  .\[print\:\*SLOW\*\] {
+    print: *SLOW*;
+  }
+  .\[print\:\*SV01\*\] {
+    print: *SV01*;
+  }
+  .\[print\:\*SV02\*\] {
+    print: *SV02*;
+  }
+  .\[print\:\*SV03\*\] {
+    print: *SV03*;
+  }
+  .\[print\:\*SV04\*\] {
+    print: *SV04*;
+  }
+  .\[print\:\*SV05\*\] {
+    print: *SV05*;
+  }
+  .\[print\:\*SV06\*\] {
+    print: *SV06*;
+  }
+  .\[print\:\*Soluble\*\] {
+    print: *Soluble*;
+  }
+  .\[print\:\*V0_03\*\] {
+    print: *V0 03*;
+  }
+  .\[print\:\*V0_04\*\] {
+    print: *V0 04*;
+  }
+  .\[print\:\*V0_05\*\] {
+    print: *V0 05*;
+  }
+  .\[print\:\*V0_06\*\] {
+    print: *V0 06*;
+  }
+  .\[print\:\*V0_08\*\] {
+    print: *V0 08*;
+  }
+  .\[print\:\*V0_025\*\] {
+    print: *V0 025*;
+  }
+  .\[print\:\*V0_HF04\*\] {
+    print: *V0 HF04*;
+  }
+  .\[print\:\*V0_HF05\*\] {
+    print: *V0 HF05*;
+  }
+  .\[print\:\*V0_HF06\*\] {
+    print: *V0 HF06*;
+  }
+  .\[print\:\*V0_HF08\*\] {
+    print: *V0 HF08*;
+  }
+  .\[print\:\*V0_SF04\*\] {
+    print: *V0 SF04*;
+  }
+  .\[print\:\*V0_SF05\*\] {
+    print: *V0 SF05*;
+  }
+  .\[print\:\*V0_SF06\*\] {
+    print: *V0 SF06*;
+  }
+  .\[print\:\*V0_SF08\*\] {
+    print: *V0 SF08*;
+  }
+  .\[print\:\*V2_03\*\] {
+    print: *V2 03*;
+  }
+  .\[print\:\*V2_04\*\] {
+    print: *V2 04*;
+  }
+  .\[print\:\*V2_05\*\] {
+    print: *V2 05*;
+  }
+  .\[print\:\*V2_06\*\] {
+    print: *V2 06*;
+  }
+  .\[print\:\*V2_08\*\] {
+    print: *V2 08*;
+  }
+  .\[print\:\*V2_025\*\] {
+    print: *V2 025*;
+  }
+  .\[print\:\*V2_HF04\*\] {
+    print: *V2 HF04*;
+  }
+  .\[print\:\*V2_HF05\*\] {
+    print: *V2 HF05*;
+  }
+  .\[print\:\*V2_HF06\*\] {
+    print: *V2 HF06*;
+  }
+  .\[print\:\*V2_HF08\*\] {
+    print: *V2 HF08*;
+  }
+  .\[print\:\*V2_SF04\*\] {
+    print: *V2 SF04*;
+  }
+  .\[print\:\*V2_SF05\*\] {
+    print: *V2 SF05*;
+  }
+  .\[print\:\*V2_SF06\*\] {
+    print: *V2 SF06*;
+  }
+  .\[print\:\*V2_SF08\*\] {
+    print: *V2 SF08*;
+  }
+  .\[print\:\*VC3_SPEED\*\] {
+    print: *VC3 SPEED*;
+  }
+  .\[print\:\*VC4_COREXY_SPEED\*\] {
+    print: *VC4 COREXY SPEED*;
+  }
+  .\[print\:\*VC4_COREXY_SPEED_PERFORMANCE\*\] {
+    print: *VC4 COREXY SPEED PERFORMANCE*;
+  }
+  .\[print\:\*VC4_HYBRID_SPEED\*\] {
+    print: *VC4 HYBRID SPEED*;
+  }
+  .\[print\:\*VC4_HYBRID_SPEED_PERFORMANCE\*\] {
+    print: *VC4 HYBRID SPEED PERFORMANCE*;
+  }
+  .\[print\:\*VC4_IDEX_SPEED\*\] {
+    print: *VC4 IDEX SPEED*;
+  }
+  .\[print\:\*VC4_IDEX_SPEED_PERFORMANCE\*\] {
+    print: *VC4 IDEX SPEED PERFORMANCE*;
+  }
+  .\[print\:\*VM1_SPEED\*\] {
+    print: *VM1 SPEED*;
+  }
+  .\[print\:\*VORON_PRINTED_PARTS\*\] {
+    print: *VORON PRINTED PARTS*;
+  }
+  .\[print\:\*VORON_PRINTED_PARTS_HF\*\] {
+    print: *VORON PRINTED PARTS HF*;
+  }
+  .\[print\:\*VSW_03\*\] {
+    print: *VSW 03*;
+  }
+  .\[print\:\*VSW_04\*\] {
+    print: *VSW 04*;
+  }
+  .\[print\:\*VSW_05\*\] {
+    print: *VSW 05*;
+  }
+  .\[print\:\*VSW_06\*\] {
+    print: *VSW 06*;
+  }
+  .\[print\:\*VSW_08\*\] {
+    print: *VSW 08*;
+  }
+  .\[print\:\*VSW_025\*\] {
+    print: *VSW 025*;
+  }
+  .\[print\:\*VSW_HF04\*\] {
+    print: *VSW HF04*;
+  }
+  .\[print\:\*VSW_HF05\*\] {
+    print: *VSW HF05*;
+  }
+  .\[print\:\*VSW_HF06\*\] {
+    print: *VSW HF06*;
+  }
+  .\[print\:\*VSW_HF08\*\] {
+    print: *VSW HF08*;
+  }
+  .\[print\:\*VSW_SF04\*\] {
+    print: *VSW SF04*;
+  }
+  .\[print\:\*VSW_SF05\*\] {
+    print: *VSW SF05*;
+  }
+  .\[print\:\*VSW_SF06\*\] {
+    print: *VSW SF06*;
+  }
+  .\[print\:\*VSW_SF08\*\] {
+    print: *VSW SF08*;
+  }
+  .\[print\:\*VT_03\*\] {
+    print: *VT 03*;
+  }
+  .\[print\:\*VT_04\*\] {
+    print: *VT 04*;
+  }
+  .\[print\:\*VT_05\*\] {
+    print: *VT 05*;
+  }
+  .\[print\:\*VT_06\*\] {
+    print: *VT 06*;
+  }
+  .\[print\:\*VT_08\*\] {
+    print: *VT 08*;
+  }
+  .\[print\:\*VT_025\*\] {
+    print: *VT 025*;
+  }
+  .\[print\:\*VT_HF04\*\] {
+    print: *VT HF04*;
+  }
+  .\[print\:\*VT_HF05\*\] {
+    print: *VT HF05*;
+  }
+  .\[print\:\*VT_HF06\*\] {
+    print: *VT HF06*;
+  }
+  .\[print\:\*VT_HF08\*\] {
+    print: *VT HF08*;
+  }
+  .\[print\:\*VT_SF04\*\] {
+    print: *VT SF04*;
+  }
+  .\[print\:\*VT_SF05\*\] {
+    print: *VT SF05*;
+  }
+  .\[print\:\*VT_SF06\*\] {
+    print: *VT SF06*;
+  }
+  .\[print\:\*VT_SF08\*\] {
+    print: *VT SF08*;
+  }
+  .\[print\:\*XL\*\] {
+    print: *XL*;
+  }
+  .\[print\:\*XLIS_common\*\] {
+    print: *XLIS common*;
+  }
+  .\[print\:\*XLIS_common03\*\] {
+    print: *XLIS common03*;
+  }
+  .\[print\:\*XLIS_common05\*\] {
+    print: *XLIS common05*;
+  }
+  .\[print\:\*XLIS_common06\*\] {
+    print: *XLIS common06*;
+  }
+  .\[print\:\*XLIS_common08\*\] {
+    print: *XLIS common08*;
+  }
+  .\[print\:\*XLIS_common025\*\] {
+    print: *XLIS common025*;
+  }
+  .\[print\:\*common\*\] {
+    print: *common*;
+  }
+  .\[print\:\*common-M5C\*\] {
+    print: *common-M5C*;
+  }
+  .\[print\:\*common_03\*\] {
+    print: *common 03*;
+  }
+  .\[print\:\*common_4max\*\] {
+    print: *common 4max*;
+  }
+  .\[print\:\*common_05\*\] {
+    print: *common 05*;
+  }
+  .\[print\:\*common_06\*\] {
+    print: *common 06*;
+  }
+  .\[print\:\*common_08\*\] {
+    print: *common 08*;
+  }
+  .\[print\:\*common_025\*\] {
+    print: *common 025*;
+  }
+  .\[print\:\*common_MC2\.0\*\] {
+    print: *common MC2.0*;
+  }
+  .\[print\:\*common_akossel\*\] {
+    print: *common akossel*;
+  }
+  .\[print\:\*common_flsunq\*\] {
+    print: *common flsunq*;
+  }
+  .\[print\:\*common_mega\*\] {
+    print: *common mega*;
+  }
+  .\[print\:\*common_mega0\*\] {
+    print: *common mega0*;
+  }
+  .\[print\:\*common_x3\*\] {
+    print: *common x3*;
+  }
+  .\[print\:\*common_x3_x4\*\] {
+    print: *common x3 x4*;
+  }
+  .\[print\:\*common_x4\*\] {
+    print: *common x4*;
+  }
+  .\[print\:\*common_x4_ABS_PETG_PLA\*\] {
+    print: *common x4 ABS PETG PLA*;
+  }
+  .\[print\:\*common_x4_TPU\*\] {
+    print: *common x4 TPU*;
+  }
+  .\[print\:\*common_x4_max\*\] {
+    print: *common x4 max*;
+  }
+  .\[print\:\*common_x4_plus\*\] {
+    print: *common x4 plus*;
+  }
+  .\[print\:\*common_x4_pro\*\] {
+    print: *common x4 pro*;
+  }
+  .\[print\:\*dual\*\] {
+    print: *dual*;
+  }
+  .\[print\:\*duplicator\*\] {
+    print: *duplicator*;
+  }
+  .\[print\:\*fdm_process_a400\*\] {
+    print: *fdm process a400*;
+  }
+  .\[print\:\*fdm_process_common\*\] {
+    print: *fdm process common*;
+  }
+  .\[print\:\*fdm_process_idex\*\] {
+    print: *fdm process idex*;
+  }
+  .\[print\:\*highspeed\*\] {
+    print: *highspeed*;
+  }
+  .\[print\:\*i310\*\] {
+    print: *i310*;
+  }
+  .\[print\:\*i311\*\] {
+    print: *i311*;
+  }
+  .\[print\:\*legacy_common\*\] {
+    print: *legacy common*;
+  }
+  .\[print\:\*soluble_support\*\] {
+    print: *soluble support*;
+  }
+  .\[print\:\*soluble_support_MMU3\*\] {
+    print: *soluble support MMU3*;
+  }
+  .\[print\:\*soluble_support_XL\*\] {
+    print: *soluble support XL*;
+  }
+  .\[print\:\*speed\*\] {
+    print: *speed*;
+  }
+  .\[print\:\*superspeed\*\] {
+    print: *superspeed*;
+  }
+  .\[print\:BIG_0\.30mm_Nozzle_0\.6_VM\] {
+    print: BIG 0.30mm Nozzle 0.6 VM;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.4_VC3\] {
+    print: QUALITY 0.20mm Nozzle 0.4 VC3;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.4_VC4_CoreXY\] {
+    print: QUALITY 0.20mm Nozzle 0.4 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.4_VC4_HYBRID\] {
+    print: QUALITY 0.20mm Nozzle 0.4 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.4_VC4_IDEX\] {
+    print: QUALITY 0.20mm Nozzle 0.4 VC4 IDEX;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.4_VM\] {
+    print: QUALITY 0.20mm Nozzle 0.4 VM;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.5_VC3\] {
+    print: QUALITY 0.20mm Nozzle 0.5 VC3;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.5_VC4_CoreXY\] {
+    print: QUALITY 0.20mm Nozzle 0.5 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.5_VC4_HYBRID\] {
+    print: QUALITY 0.20mm Nozzle 0.5 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.5_VC4_IDEX\] {
+    print: QUALITY 0.20mm Nozzle 0.5 VC4 IDEX;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.5_VM\] {
+    print: QUALITY 0.20mm Nozzle 0.5 VM;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.6_VC3\] {
+    print: QUALITY 0.20mm Nozzle 0.6 VC3;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.6_VC4_CoreXY\] {
+    print: QUALITY 0.20mm Nozzle 0.6 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.6_VC4_HYBRID\] {
+    print: QUALITY 0.20mm Nozzle 0.6 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_0\.20mm_Nozzle_0\.6_VC4_IDEX\] {
+    print: QUALITY 0.20mm Nozzle 0.6 VC4 IDEX;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.4_VC3\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.4 VC3;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.4_VC4_CoreXY\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.4 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.4_VC4_HYBRID\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.4 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.4_VC4_IDEX\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.4 VC4 IDEX;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.4_VM\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.4 VM;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.5_VC3\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.5 VC3;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.5_VC4_CoreXY\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.5 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.5_VC4_HYBRID\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.5 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.5_VC4_IDEX\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.5 VC4 IDEX;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.5_VM\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.5 VM;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.6_VC3\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.6 VC3;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.6_VC4_CoreXY\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.6 VC4 CoreXY;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.6_VC4_HYBRID\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.6 VC4 HYBRID;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.6_VC4_IDEX\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.6 VC4 IDEX;
+  }
+  .\[print\:QUALITY_SPEED_0\.25mm_Nozzle_0\.6_VM\] {
+    print: QUALITY SPEED 0.25mm Nozzle 0.6 VM;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.4_VC4_CoreXY\] {
+    print: SPEED 0.25mm Nozzle 0.4 VC4 CoreXY;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.4_VC4_HYBRID\] {
+    print: SPEED 0.25mm Nozzle 0.4 VC4 HYBRID;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.4_VC4_IDEX\] {
+    print: SPEED 0.25mm Nozzle 0.4 VC4 IDEX;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.5_VC4_CoreXY\] {
+    print: SPEED 0.25mm Nozzle 0.5 VC4 CoreXY;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.5_VC4_HYBRID\] {
+    print: SPEED 0.25mm Nozzle 0.5 VC4 HYBRID;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.5_VC4_IDEX\] {
+    print: SPEED 0.25mm Nozzle 0.5 VC4 IDEX;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.6_VC4_CoreXY\] {
+    print: SPEED 0.25mm Nozzle 0.6 VC4 CoreXY;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.6_VC4_HYBRID\] {
+    print: SPEED 0.25mm Nozzle 0.6 VC4 HYBRID;
+  }
+  .\[print\:SPEED_0\.25mm_Nozzle_0\.6_VC4_IDEX\] {
+    print: SPEED 0.25mm Nozzle 0.6 VC4 IDEX;
+  }
+  .\[printer\:\*0\.2nozzle\*\] {
+    printer: *0.2nozzle*;
+  }
+  .\[printer\:\*0\.3nozzle\*\] {
+    printer: *0.3nozzle*;
+  }
+  .\[printer\:\*0\.4\*\] {
+    printer: *0.4*;
+  }
+  .\[printer\:\*0\.4nozzle\*\] {
+    printer: *0.4nozzle*;
+  }
+  .\[printer\:\*0\.5nozzle\*\] {
+    printer: *0.5nozzle*;
+  }
+  .\[printer\:\*0\.6\*\] {
+    printer: *0.6*;
+  }
+  .\[printer\:\*0\.6nozzle\*\] {
+    printer: *0.6nozzle*;
+  }
+  .\[printer\:\*0\.8\*\] {
+    printer: *0.8*;
+  }
+  .\[printer\:\*0\.8mm\*\] {
+    printer: *0.8mm*;
+  }
+  .\[printer\:\*0\.8nozzle\*\] {
+    printer: *0.8nozzle*;
+  }
+  .\[printer\:\*0\.25nozzle\*\] {
+    printer: *0.25nozzle*;
+  }
+  .\[printer\:\*0\.40nozzle\*\] {
+    printer: *0.40nozzle*;
+  }
+  .\[printer\:\*1\.0\*\] {
+    printer: *1.0*;
+  }
+  .\[printer\:\*1\.0nozzle\*\] {
+    printer: *1.0nozzle*;
+  }
+  .\[printer\:\*1\.2nozzle\*\] {
+    printer: *1.2nozzle*;
+  }
+  .\[printer\:\*1\.6mm\*\] {
+    printer: *1.6mm*;
+  }
+  .\[printer\:\*25mm2\*\] {
+    printer: *25mm2*;
+  }
+  .\[printer\:\*25mm2s\*\] {
+    printer: *25mm2s*;
+  }
+  .\[printer\:\*32bitmainboard\*\] {
+    printer: *32bitmainboard*;
+  }
+  .\[printer\:\*A10Pro\*\] {
+    printer: *A10Pro*;
+  }
+  .\[printer\:\*A20\*\] {
+    printer: *A20*;
+  }
+  .\[printer\:\*A30Pro\*\] {
+    printer: *A30Pro*;
+  }
+  .\[printer\:\*AQD\*\] {
+    printer: *AQD*;
+  }
+  .\[printer\:\*AQI\*\] {
+    printer: *AQI*;
+  }
+  .\[printer\:\*CR5PRO\*\] {
+    printer: *CR5PRO*;
+  }
+  .\[printer\:\*CR5PROH\*\] {
+    printer: *CR5PROH*;
+  }
+  .\[printer\:\*CR6MAX\*\] {
+    printer: *CR6MAX*;
+  }
+  .\[printer\:\*CR6SE\*\] {
+    printer: *CR6SE*;
+  }
+  .\[printer\:\*CR8\*\] {
+    printer: *CR8*;
+  }
+  .\[printer\:\*CR10\*\] {
+    printer: *CR10*;
+  }
+  .\[printer\:\*CR10MAX\*\] {
+    printer: *CR10MAX*;
+  }
+  .\[printer\:\*CR10MINI\*\] {
+    printer: *CR10MINI*;
+  }
+  .\[printer\:\*CR10S\*\] {
+    printer: *CR10S*;
+  }
+  .\[printer\:\*CR10S4\*\] {
+    printer: *CR10S4*;
+  }
+  .\[printer\:\*CR10S5\*\] {
+    printer: *CR10S5*;
+  }
+  .\[printer\:\*CR10SMART\*\] {
+    printer: *CR10SMART*;
+  }
+  .\[printer\:\*CR10SMARTPRO\*\] {
+    printer: *CR10SMARTPRO*;
+  }
+  .\[printer\:\*CR10SPRO\*\] {
+    printer: *CR10SPRO*;
+  }
+  .\[printer\:\*CR10SPROV2\*\] {
+    printer: *CR10SPROV2*;
+  }
+  .\[printer\:\*CR10V2\*\] {
+    printer: *CR10V2*;
+  }
+  .\[printer\:\*CR10V3\*\] {
+    printer: *CR10V3*;
+  }
+  .\[printer\:\*CR20\*\] {
+    printer: *CR20*;
+  }
+  .\[printer\:\*CR20PRO\*\] {
+    printer: *CR20PRO*;
+  }
+  .\[printer\:\*CR200B\*\] {
+    printer: *CR200B*;
+  }
+  .\[printer\:\*DeltiQ\*\] {
+    printer: *DeltiQ*;
+  }
+  .\[printer\:\*DualExtruderPrinter\*\] {
+    printer: *DualExtruderPrinter*;
+  }
+  .\[printer\:\*E180\*\] {
+    printer: *E180*;
+  }
+  .\[printer\:\*ENDER2\*\] {
+    printer: *ENDER2*;
+  }
+  .\[printer\:\*ENDER2PRO\*\] {
+    printer: *ENDER2PRO*;
+  }
+  .\[printer\:\*ENDER3\*\] {
+    printer: *ENDER3*;
+  }
+  .\[printer\:\*ENDER3BLTOUCH\*\] {
+    printer: *ENDER3BLTOUCH*;
+  }
+  .\[printer\:\*ENDER3MAX\*\] {
+    printer: *ENDER3MAX*;
+  }
+  .\[printer\:\*ENDER3MAXNEO\*\] {
+    printer: *ENDER3MAXNEO*;
+  }
+  .\[printer\:\*ENDER3NEO\*\] {
+    printer: *ENDER3NEO*;
+  }
+  .\[printer\:\*ENDER3PRO\*\] {
+    printer: *ENDER3PRO*;
+  }
+  .\[printer\:\*ENDER3S1\*\] {
+    printer: *ENDER3S1*;
+  }
+  .\[printer\:\*ENDER3S1PLUS\*\] {
+    printer: *ENDER3S1PLUS*;
+  }
+  .\[printer\:\*ENDER3S1PRO\*\] {
+    printer: *ENDER3S1PRO*;
+  }
+  .\[printer\:\*ENDER3V2\*\] {
+    printer: *ENDER3V2*;
+  }
+  .\[printer\:\*ENDER3V2NEO\*\] {
+    printer: *ENDER3V2NEO*;
+  }
+  .\[printer\:\*ENDER4\*\] {
+    printer: *ENDER4*;
+  }
+  .\[printer\:\*ENDER5\*\] {
+    printer: *ENDER5*;
+  }
+  .\[printer\:\*ENDER5PLUS\*\] {
+    printer: *ENDER5PLUS*;
+  }
+  .\[printer\:\*ENDER5PRO\*\] {
+    printer: *ENDER5PRO*;
+  }
+  .\[printer\:\*ENDER5S1\*\] {
+    printer: *ENDER5S1*;
+  }
+  .\[printer\:\*ENDER6\*\] {
+    printer: *ENDER6*;
+  }
+  .\[printer\:\*ENDER7\*\] {
+    printer: *ENDER7*;
+  }
+  .\[printer\:\*GiantArmD200\*\] {
+    printer: *GiantArmD200*;
+  }
+  .\[printer\:\*HighSpeedPrinter\*\] {
+    printer: *HighSpeedPrinter*;
+  }
+  .\[printer\:\*I3ProB\*\] {
+    printer: *I3ProB*;
+  }
+  .\[printer\:\*I3ProW\*\] {
+    printer: *I3ProW*;
+  }
+  .\[printer\:\*LNL3D_D3\*\] {
+    printer: *LNL3D D3*;
+  }
+  .\[printer\:\*LNL3D_D3_V2\*\] {
+    printer: *LNL3D D3 V2*;
+  }
+  .\[printer\:\*LNL3D_D3_VULCAN\*\] {
+    printer: *LNL3D D3 VULCAN*;
+  }
+  .\[printer\:\*LNL3D_D5\*\] {
+    printer: *LNL3D D5*;
+  }
+  .\[printer\:\*LNL3D_D6\*\] {
+    printer: *LNL3D D6*;
+  }
+  .\[printer\:\*M1\*\] {
+    printer: *M1*;
+  }
+  .\[printer\:\*M1_SpeedPrinter\*\] {
+    printer: *M1 SpeedPrinter*;
+  }
+  .\[printer\:\*M5\*\] {
+    printer: *M5*;
+  }
+  .\[printer\:\*M5C\*\] {
+    printer: *M5C*;
+  }
+  .\[printer\:\*MK3\.5MMU3\*\] {
+    printer: *MK3.5MMU3*;
+  }
+  .\[printer\:\*MK4S_HFNOZZLE\*\] {
+    printer: *MK4S HFNOZZLE*;
+  }
+  .\[printer\:\*MK4S_LFNOZZLE\*\] {
+    printer: *MK4S LFNOZZLE*;
+  }
+  .\[printer\:\*MK4_HFNOZZLE\*\] {
+    printer: *MK4 HFNOZZLE*;
+  }
+  .\[printer\:\*MeCreator\*\] {
+    printer: *MeCreator*;
+  }
+  .\[printer\:\*MeCreator2\*\] {
+    printer: *MeCreator2*;
+  }
+  .\[printer\:\*MeDucer\*\] {
+    printer: *MeDucer*;
+  }
+  .\[printer\:\*Mizar\*\] {
+    printer: *Mizar*;
+  }
+  .\[printer\:\*MizarMax\*\] {
+    printer: *MizarMax*;
+  }
+  .\[printer\:\*MizarPro\*\] {
+    printer: *MizarPro*;
+  }
+  .\[printer\:\*MizarS\*\] {
+    printer: *MizarS*;
+  }
+  .\[printer\:\*MultiExtruderPrinter\*\] {
+    printer: *MultiExtruderPrinter*;
+  }
+  .\[printer\:\*OAK\*\] {
+    printer: *OAK*;
+  }
+  .\[printer\:\*PausePrint\*\] {
+    printer: *PausePrint*;
+  }
+  .\[printer\:\*Retract_1mm\*\] {
+    printer: *Retract 1mm*;
+  }
+  .\[printer\:\*Retract_2mm\*\] {
+    printer: *Retract 2mm*;
+  }
+  .\[printer\:\*Retract_3mm\*\] {
+    printer: *Retract 3mm*;
+  }
+  .\[printer\:\*Retract_4mm\*\] {
+    printer: *Retract 4mm*;
+  }
+  .\[printer\:\*Retract_5mm\*\] {
+    printer: *Retract 5mm*;
+  }
+  .\[printer\:\*Retract_6\.5mm\*\] {
+    printer: *Retract 6.5mm*;
+  }
+  .\[printer\:\*Retract_6mm\*\] {
+    printer: *Retract 6mm*;
+  }
+  .\[printer\:\*Retract_7mm\*\] {
+    printer: *Retract 7mm*;
+  }
+  .\[printer\:\*Retract_8mm\*\] {
+    printer: *Retract 8mm*;
+  }
+  .\[printer\:\*SERMOOND1\*\] {
+    printer: *SERMOOND1*;
+  }
+  .\[printer\:\*SERMOONV1\*\] {
+    printer: *SERMOONV1*;
+  }
+  .\[printer\:\*SERMOONV1PRO\*\] {
+    printer: *SERMOONV1PRO*;
+  }
+  .\[printer\:\*SmallBowden\*\] {
+    printer: *SmallBowden*;
+  }
+  .\[printer\:\*Thunder\*\] {
+    printer: *Thunder*;
+  }
+  .\[printer\:\*ThunderPro\*\] {
+    printer: *ThunderPro*;
+  }
+  .\[printer\:\*V-Core3_0\.4Nozzle\*\] {
+    printer: *V-Core3 0.4Nozzle*;
+  }
+  .\[printer\:\*V-Core4_0\.4Nozzle\*\] {
+    printer: *V-Core4 0.4Nozzle*;
+  }
+  .\[printer\:\*V-Core4_0\.4Nozzle_HYBRID\*\] {
+    printer: *V-Core4 0.4Nozzle HYBRID*;
+  }
+  .\[printer\:\*V-Core4_0\.4Nozzle_IDEX\*\] {
+    printer: *V-Core4 0.4Nozzle IDEX*;
+  }
+  .\[printer\:\*VORON_BED_SIZE_120\*\] {
+    printer: *VORON BED SIZE 120*;
+  }
+  .\[printer\:\*VORON_BED_SIZE_250\*\] {
+    printer: *VORON BED SIZE 250*;
+  }
+  .\[printer\:\*VORON_BED_SIZE_300\*\] {
+    printer: *VORON BED SIZE 300*;
+  }
+  .\[printer\:\*VORON_BED_SIZE_350\*\] {
+    printer: *VORON BED SIZE 350*;
+  }
+  .\[printer\:\*VORON_CORE_XY\*\] {
+    printer: *VORON CORE XY*;
+  }
+  .\[printer\:\*VORON_HEIGHT_120\*\] {
+    printer: *VORON HEIGHT 120*;
+  }
+  .\[printer\:\*VORON_HEIGHT_250\*\] {
+    printer: *VORON HEIGHT 250*;
+  }
+  .\[printer\:\*VORON_HEIGHT_300\*\] {
+    printer: *VORON HEIGHT 300*;
+  }
+  .\[printer\:\*VORON_HEIGHT_350\*\] {
+    printer: *VORON HEIGHT 350*;
+  }
+  .\[printer\:\*VSW_COMMON\*\] {
+    printer: *VSW COMMON*;
+  }
+  .\[printer\:\*Voron_Switchwire\*\] {
+    printer: *Voron Switchwire*;
+  }
+  .\[printer\:\*Voron_Switchwire_afterburner\*\] {
+    printer: *Voron Switchwire afterburner*;
+  }
+  .\[printer\:\*Voron_v0_120\*\] {
+    printer: *Voron v0 120*;
+  }
+  .\[printer\:\*Voron_v1_250_afterburner\*\] {
+    printer: *Voron v1 250 afterburner*;
+  }
+  .\[printer\:\*Voron_v1_300_afterburner\*\] {
+    printer: *Voron v1 300 afterburner*;
+  }
+  .\[printer\:\*Voron_v1_350_afterburner\*\] {
+    printer: *Voron v1 350 afterburner*;
+  }
+  .\[printer\:\*Voron_v2_250\*\] {
+    printer: *Voron v2 250*;
+  }
+  .\[printer\:\*Voron_v2_250_afterburner\*\] {
+    printer: *Voron v2 250 afterburner*;
+  }
+  .\[printer\:\*Voron_v2_300\*\] {
+    printer: *Voron v2 300*;
+  }
+  .\[printer\:\*Voron_v2_300_afterburner\*\] {
+    printer: *Voron v2 300 afterburner*;
+  }
+  .\[printer\:\*Voron_v2_350\*\] {
+    printer: *Voron v2 350*;
+  }
+  .\[printer\:\*Voron_v2_350_afterburner\*\] {
+    printer: *Voron v2 350 afterburner*;
+  }
+  .\[printer\:\*XL2MULTI\*\] {
+    printer: *XL2MULTI*;
+  }
+  .\[printer\:\*XL2MULTIIS\*\] {
+    printer: *XL2MULTIIS*;
+  }
+  .\[printer\:\*XLMULTI\*\] {
+    printer: *XLMULTI*;
+  }
+  .\[printer\:\*XLMULTIIS\*\] {
+    printer: *XLMULTIIS*;
+  }
+  .\[printer\:\*XL_HFNOZZLE\*\] {
+    printer: *XL HFNOZZLE*;
+  }
+  .\[printer\:\*afterburner\*\] {
+    printer: *afterburner*;
+  }
+  .\[printer\:\*bowden\*\] {
+    printer: *bowden*;
+  }
+  .\[printer\:\*bowdenallmetalhotend\*\] {
+    printer: *bowdenallmetalhotend*;
+  }
+  .\[printer\:\*bowdencapricorn\*\] {
+    printer: *bowdencapricorn*;
+  }
+  .\[printer\:\*bowdenlong\*\] {
+    printer: *bowdenlong*;
+  }
+  .\[printer\:\*bowdenshort\*\] {
+    printer: *bowdenshort*;
+  }
+  .\[printer\:\*common\*\] {
+    printer: *common*;
+  }
+  .\[printer\:\*commonMK4\*\] {
+    printer: *commonMK4*;
+  }
+  .\[printer\:\*commonXL\*\] {
+    printer: *commonXL*;
+  }
+  .\[printer\:\*commonXLIS\*\] {
+    printer: *commonXLIS*;
+  }
+  .\[printer\:\*common_STOCK_FW\*\] {
+    printer: *common STOCK FW*;
+  }
+  .\[printer\:\*common_UPD_FW\*\] {
+    printer: *common UPD FW*;
+  }
+  .\[printer\:\*common_X3\*\] {
+    printer: *common X3*;
+  }
+  .\[printer\:\*common_X3_X4\*\] {
+    printer: *common X3 X4*;
+  }
+  .\[printer\:\*common_X4\*\] {
+    printer: *common X4*;
+  }
+  .\[printer\:\*common_akossel\*\] {
+    printer: *common akossel*;
+  }
+  .\[printer\:\*common_flsunq\*\] {
+    printer: *common flsunq*;
+  }
+  .\[printer\:\*common_mega\*\] {
+    printer: *common mega*;
+  }
+  .\[printer\:\*common_mega0\*\] {
+    printer: *common mega0*;
+  }
+  .\[printer\:\*default\*\] {
+    printer: *default*;
+  }
+  .\[printer\:\*descendingz\*\] {
+    printer: *descendingz*;
+  }
+  .\[printer\:\*directdriveextruder\*\] {
+    printer: *directdriveextruder*;
+  }
+  .\[printer\:\*dual\*\] {
+    printer: *dual*;
+  }
+  .\[printer\:\*dualextruder\*\] {
+    printer: *dualextruder*;
+  }
+  .\[printer\:\*duplicator\*\] {
+    printer: *duplicator*;
+  }
+  .\[printer\:\*fastabl\*\] {
+    printer: *fastabl*;
+  }
+  .\[printer\:\*fdm_a250\*\] {
+    printer: *fdm a250*;
+  }
+  .\[printer\:\*fdm_a250_bk\*\] {
+    printer: *fdm a250 bk*;
+  }
+  .\[printer\:\*fdm_a250_dual\*\] {
+    printer: *fdm a250 dual*;
+  }
+  .\[printer\:\*fdm_a250_dual_bk\*\] {
+    printer: *fdm a250 dual bk*;
+  }
+  .\[printer\:\*fdm_a250_dual_qs\*\] {
+    printer: *fdm a250 dual qs*;
+  }
+  .\[printer\:\*fdm_a250_dual_qs_bk\*\] {
+    printer: *fdm a250 dual qs bk*;
+  }
+  .\[printer\:\*fdm_a250_qs\*\] {
+    printer: *fdm a250 qs*;
+  }
+  .\[printer\:\*fdm_a250_qs_bk\*\] {
+    printer: *fdm a250 qs bk*;
+  }
+  .\[printer\:\*fdm_a350\*\] {
+    printer: *fdm a350*;
+  }
+  .\[printer\:\*fdm_a350_bk\*\] {
+    printer: *fdm a350 bk*;
+  }
+  .\[printer\:\*fdm_a350_dual\*\] {
+    printer: *fdm a350 dual*;
+  }
+  .\[printer\:\*fdm_a350_dual_bk\*\] {
+    printer: *fdm a350 dual bk*;
+  }
+  .\[printer\:\*fdm_a350_dual_qs\*\] {
+    printer: *fdm a350 dual qs*;
+  }
+  .\[printer\:\*fdm_a350_dual_qs_bk\*\] {
+    printer: *fdm a350 dual qs bk*;
+  }
+  .\[printer\:\*fdm_a350_qs\*\] {
+    printer: *fdm a350 qs*;
+  }
+  .\[printer\:\*fdm_a350_qs_bk\*\] {
+    printer: *fdm a350 qs bk*;
+  }
+  .\[printer\:\*fdm_a400\*\] {
+    printer: *fdm a400*;
+  }
+  .\[printer\:\*fdm_common\*\] {
+    printer: *fdm common*;
+  }
+  .\[printer\:\*fdm_idex\*\] {
+    printer: *fdm idex*;
+  }
+  .\[printer\:\*fdm_linear2\*\] {
+    printer: *fdm linear2*;
+  }
+  .\[printer\:\*fdm_linear2_dual\*\] {
+    printer: *fdm linear2 dual*;
+  }
+  .\[printer\:\*i310\*\] {
+    printer: *i310*;
+  }
+  .\[printer\:\*i311\*\] {
+    printer: *i311*;
+  }
+  .\[printer\:\*largebedinertia\*\] {
+    printer: *largebedinertia*;
+  }
+  .\[printer\:\*legacy_common\*\] {
+    printer: *legacy common*;
+  }
+  .\[printer\:\*marlin2\*\] {
+    printer: *marlin2*;
+  }
+  .\[printer\:\*mirror\*\] {
+    printer: *mirror*;
+  }
+  .\[printer\:\*mm-multi\*\] {
+    printer: *mm-multi*;
+  }
+  .\[printer\:\*mm-single\*\] {
+    printer: *mm-single*;
+  }
+  .\[printer\:\*mm2\*\] {
+    printer: *mm2*;
+  }
+  .\[printer\:\*mm2s\*\] {
+    printer: *mm2s*;
+  }
+  .\[printer\:\*multimaterial\*\] {
+    printer: *multimaterial*;
+  }
+  .\[printer\:\*pauseprint\*\] {
+    printer: *pauseprint*;
+  }
+  .\[printer\:\*proton_x_common\*\] {
+    printer: *proton x common*;
+  }
+  .\[printer\:\*proton_xe750_common\*\] {
+    printer: *proton xe750 common*;
+  }
+  .\[printer\:\*sline\*\] {
+    printer: *sline*;
+  }
+  .\[printer\:\*slowabl\*\] {
+    printer: *slowabl*;
+  }
+  .\[printer\:\*spriteextruder\*\] {
+    printer: *spriteextruder*;
+  }
+  .\[printer\:\*storedabl\*\] {
+    printer: *storedabl*;
+  }
+  .\[printer\:\*straingauge\*\] {
+    printer: *straingauge*;
+  }
+  .\[printer\:\*vminion\*\] {
+    printer: *vminion*;
+  }
+  .\[printer\:\*volcano\*\] {
+    printer: *volcano*;
+  }
+  .\[printer\:\*volcano_afterburner\*\] {
+    printer: *volcano afterburner*;
+  }
+  .\[printer\:\*zero\*\] {
+    printer: *zero*;
+  }
+  .\[printer\:Jubilee\] {
+    printer: Jubilee;
+  }
+  .\[printer\:SV01\] {
+    printer: SV01;
+  }
+  .\[printer\:SV01_BLTouch\] {
+    printer: SV01 BLTouch;
+  }
+  .\[printer\:SV02\] {
+    printer: SV02;
+  }
+  .\[printer\:SV02_BLTouch\] {
+    printer: SV02 BLTouch;
+  }
+  .\[printer\:SV03\] {
+    printer: SV03;
+  }
+  .\[printer\:SV03_BLTouch\] {
+    printer: SV03 BLTouch;
+  }
+  .\[printer\:SV04\] {
+    printer: SV04;
+  }
+  .\[printer\:SV05\] {
+    printer: SV05;
+  }
+  .\[printer\:SV06\] {
+    printer: SV06;
+  }
+  @media (hover: hover) {
+    .hover\:bg-black\/75:hover {
+      background-color: color-mix(in srgb, #000 75%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-black\/75:hover {
+        background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
+      }
+    }
+    .hover\:bg-neutral-100:hover {
+      background-color: var(--color-neutral-100);
+    }
+    .hover\:bg-neutral-200:hover {
+      background-color: var(--color-neutral-200);
+    }
+    .hover\:bg-neutral-800:hover {
+      background-color: var(--color-neutral-800);
+    }
+    .hover\:bg-white:hover {
+      background-color: var(--color-white);
+    }
+  }
+  .focus\:border-neutral-900:focus {
+    border-color: var(--color-neutral-900);
+  }
+  .active\:cursor-grabbing:active {
+    cursor: grabbing;
+  }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:opacity-40:disabled {
+    opacity: 40%;
+  }
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #0d0d0f;
+  overflow: hidden;
+}
+.configs-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.configs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.configs-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.configs-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+    }
+  }
+}
