@@ -404,12 +404,12 @@ def api_bootstrap():
                     """
                     SELECT COUNT(*) AS c FROM information_schema.tables
                     WHERE table_schema = ANY(current_schemas(false))
-                      AND table_name IN ('impressora','predefinicao','material','pos_fatiamento','dados_fatiamento');
+                      AND table_name IN ('impressora','predefinicao','material','pos_fatiamento');
                     """
                 )
                 tbl_count = cur.fetchone()["c"]
-                db_info = {"ok": True, "database": db_name, "schema_ready": tbl_count == 5}
-                if tbl_count == 5:
+                db_info = {"ok": True, "database": db_name, "schema_ready": tbl_count == 4}
+                if tbl_count == 4:
                     cur.execute("SELECT * FROM impressora ORDER BY id;")
                     printers = [dict(r) for r in cur.fetchall()]
                     cur.execute("SELECT * FROM predefinicao ORDER BY id;")
@@ -555,23 +555,21 @@ def api_slice():
     with get_db() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO pos_fatiamento (local_arquivo, valor_rec) VALUES (%s, %s) RETURNING id;",
-                (str(gcode_path), quote["total_with_shipping"]),
-            )
-            posfat_id = cur.fetchone()[0]
-            cur.execute(
                 """
-                INSERT INTO dados_fatiamento
-                    (id_posfat, print_time_str, first_layer_time_str, filament_mm, filament_m, filament_cm3, filament_g)
-                VALUES (%s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO pos_fatiamento
+                    (local_arquivo, valor_rec, print_time_str, first_layer_time_str, filament_mm, filament_m, filament_cm3, filament_g)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                RETURNING id;
                 """,
                 (
-                    posfat_id, metrics["print_time_str"], metrics["first_layer_time_str"],
+                    str(gcode_path), quote["total_with_shipping"],
+                    metrics["print_time_str"], metrics["first_layer_time_str"],
                     metrics["filament_mm"], metrics["filament_m"], metrics["filament_cm3"], metrics["filament_g"],
                 ),
             )
+            pos_fatiamento_id = cur.fetchone()[0]
 
-    return jsonify({"posfat_id": posfat_id, "slicer_metrics": metrics, "quote": quote, "gcode_path": str(gcode_path)})
+    return jsonify({"pos_fatiamento_id": pos_fatiamento_id, "slicer_metrics": metrics, "quote": quote, "gcode_path": str(gcode_path)})
 
 
 def main():

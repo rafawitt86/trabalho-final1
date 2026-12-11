@@ -568,7 +568,7 @@
       if (!d.db.ok) {
         errs.push("PostgreSQL desconectado: " + d.db.error);
       } else if (!d.db.schema_ready) {
-        errs.push("Banco conectado, mas faltam as 5 tabelas (impressora, predefinicao, material, pos_fatiamento, dados_fatiamento).");
+        errs.push("Banco conectado, mas faltam as 4 tabelas (impressora, predefinicao, material, pos_fatiamento).");
       }
       if (!d.slicer.found) {
         errs.push("PrusaSlicer não encontrado. Verifique PRUSA_SLICER_PATH no .env.");
@@ -689,7 +689,7 @@
           $("slicer-stopped").classList.add("hidden");
           $("slicer-done").classList.remove("hidden");
           const m = d.slicer_metrics, q = d.quote;
-          $("r-id").textContent = `pos_fatiamento #${d.posfat_id}`;
+          $("r-id").textContent = `pos_fatiamento #${d.pos_fatiamento_id}`;
           $("r-time").textContent = m.print_time_str;
           $("r-first").textContent = m.first_layer_time_str || "—";
           $("r-grams").textContent = m.filament_g + " g";
