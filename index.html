@@ -568,7 +568,7 @@
       if (!d.db.ok) {
         errs.push("PostgreSQL desconectado: " + d.db.error);
       } else if (!d.db.schema_ready) {
-        errs.push("Banco conectado, mas faltam as 4 tabelas (impressora, predefinicao, material, pos_fatiamento).");
+        errs.push(`Banco conectado, mas faltam as tabelas: ${(d.db.missing_tables || []).join(", ")}.`);
       }
       if (!d.slicer.found) {
         errs.push("PrusaSlicer não encontrado. Verifique PRUSA_SLICER_PATH no .env.");

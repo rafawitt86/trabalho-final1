@@ -392,8 +392,9 @@ def style():
 @app.get("/api/bootstrap")
 def api_bootstrap():
     slicer_exe = resolve_prusaslicer()
-    db_info = {"ok": False, "schema_ready": False, "error": ""}
+    db_info = {"ok": False, "schema_ready": False, "missing_tables": [], "error": ""}
     printers, presets, materials = [], [], []
+    required_tables = ("impressora", "predefinicao", "material", "pos_fatiamento")
 
     try:
         with get_db() as conn:
@@ -402,14 +403,21 @@ def api_bootstrap():
                 db_name = cur.fetchone()["db"]
                 cur.execute(
                     """
-                    SELECT COUNT(*) AS c FROM information_schema.tables
+                    SELECT table_name FROM information_schema.tables
                     WHERE table_schema = ANY(current_schemas(false))
-                      AND table_name IN ('impressora','predefinicao','material','pos_fatiamento');
-                    """
+                      AND table_name = ANY(%s);
+                    """,
+                    (list(required_tables),),
                 )
-                tbl_count = cur.fetchone()["c"]
-                db_info = {"ok": True, "database": db_name, "schema_ready": tbl_count == 4}
-                if tbl_count == 4:
+                existing_tables = {row["table_name"] for row in cur.fetchall()}
+                missing_tables = [table for table in required_tables if table not in existing_tables]
+                db_info = {
+                    "ok": True,
+                    "database": db_name,
+                    "schema_ready": not missing_tables,
+                    "missing_tables": missing_tables,
+                }
+                if not missing_tables:
                     cur.execute("SELECT * FROM impressora ORDER BY id;")
                     printers = [dict(r) for r in cur.fetchall()]
                     cur.execute("SELECT * FROM predefinicao ORDER BY id;")
