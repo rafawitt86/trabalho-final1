@@ -87,6 +87,9 @@
               <span class="text-[11px] font-semibold uppercase tracking-wide text-neutral-600">Predefinição</span>
               <div class="mt-1 flex gap-1.5">
                 <select id="sel-preset" class="w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 outline-none focus:border-neutral-900"></select>
+                <button id="btn-delete-preset" type="button" aria-label="Excluir predefinição selecionada" title="Excluir predefinição" class="shrink-0 rounded-lg border border-red-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50">
+                  Excluir
+                </button>
                 <button id="btn-reset-preset" type="button" class="shrink-0 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-100">
                   Reset
                 </button>
@@ -557,6 +560,18 @@
       });
     }
 
+    function renderPresets(selectedId = null) {
+      const select = $("sel-preset");
+      select.replaceChildren();
+      if (state.presets.length) {
+        state.presets.forEach((preset) => select.add(new Option(preset.predefinicao, preset.id)));
+      } else {
+        select.add(new Option("—", ""));
+      }
+      if (selectedId !== null) select.value = String(selectedId);
+      $("btn-delete-preset").disabled = !state.presets.length;
+    }
+
     async function bootstrap() {
       const r = await fetch("/api/bootstrap");
       const d = await r.json();
@@ -579,7 +594,7 @@
 
       $("sel-printer").innerHTML = state.printers.map((p) => `<option value="${p.id}">${p.name}</option>`).join("") || `<option value="">—</option>`;
       $("sel-material").innerHTML = state.materials.map((m) => `<option value="${m.id}">${m.nome_material} (R$ ${Number(m.valor_rolo).toFixed(2)}/kg)</option>`).join("") || `<option value="">—</option>`;
-      $("sel-preset").innerHTML = state.presets.map((p) => `<option value="${p.id}">${p.predefinicao}</option>`).join("") || `<option value="">—</option>`;
+      renderPresets();
 
       onPrinter(); onMaterial(); onPreset();
     }
@@ -616,7 +631,16 @@
 
     function onPreset() {
       const pr = state.presets.find((x) => x.id === Number($("sel-preset").value));
-      if (!pr) return;
+      if (!pr) {
+        PRESET_FIELDS.forEach((k) => {
+          const el = $("f-" + k);
+          if (el.type === "checkbox") el.checked = false;
+          else if (el.type === "number") el.value = "";
+          else el.selectedIndex = 0;
+        });
+        validate();
+        return;
+      }
       PRESET_FIELDS.forEach((k) => {
         const el = $("f-" + k);
         if (el.type === "checkbox") el.checked = Boolean(pr[k]);
@@ -716,6 +740,19 @@
     $("sel-material").onchange = onMaterial;
     $("sel-preset").onchange = onPreset;
     $("btn-reset-preset").onclick = onPreset;
+    $("btn-delete-preset").onclick = async () => {
+      const presetId = Number($("sel-preset").value);
+      const preset = state.presets.find((item) => item.id === presetId);
+      if (!preset) return showError("Selecione uma predefinição para excluir.");
+      if (!window.confirm(`Excluir a predefinição "${preset.predefinicao}"?`)) return;
+
+      const r = await fetch(`/api/presets/${presetId}`, { method: "DELETE" });
+      const d = await r.json();
+      if (!r.ok) return showError(d.error || "Erro ao excluir predefinição.");
+      state.presets = d.presets || [];
+      renderPresets(state.presets[0]?.id ?? null);
+      onPreset();
+    };
     $("btn-cam").onclick = () => viewer.resetCam();
     $("btn-slice").onclick = sendToSlicer;
     $("stl-file").onchange = (e) => handleStl(e.target.files?.[0]);
@@ -738,8 +775,8 @@
       const d = await r.json();
       if (!r.ok) return showError(d.error || "Erro ao salvar predefinição.");
       state.presets = d.presets || [];
-      $("sel-preset").innerHTML = state.presets.map((p) => `<option value="${p.id}">${p.predefinicao}</option>`).join("");
-      $("sel-preset").value = String(d.id);
+      renderPresets(d.id);
+      onPreset();
       $("preset-modal").classList.add("hidden");
     };
 

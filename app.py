@@ -511,6 +511,24 @@ def api_create_preset():
         return jsonify({"error": str(exc)}), 400
 
 
+@app.delete("/api/presets/<int:preset_id>")
+def api_delete_preset(preset_id):
+    try:
+        with get_db() as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cur:
+                cur.execute(
+                    "DELETE FROM predefinicao WHERE id = %s RETURNING id;",
+                    (preset_id,),
+                )
+                if not cur.fetchone():
+                    return jsonify({"error": "Predefinição não encontrada."}), 404
+                cur.execute("SELECT * FROM predefinicao ORDER BY id;")
+                presets = [dict(row) for row in cur.fetchall()]
+        return jsonify({"ok": True, "presets": presets})
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 400
+
+
 @app.post("/api/slice")
 def api_slice():
     up_dir, gc_dir = storage_dirs()
